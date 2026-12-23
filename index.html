@@ -14,18 +14,23 @@
   <style>
     :root {
       --bg: #09090b;
-      --card: #121215;
-      --card-2: #1a1a1f;
-      --border: #27272a;
-      --border-soft: #1f1f23;
-      --fg: #fafafa;
-      --muted: #a1a1aa;
-      --subtle: #71717a;
+      --card: #131317;
+      --card-2: #1c1c22;
+      --border: #2a2a32;
+      --border-soft: #222228;
+      --fg: #ffffff;
+      --body: #e4e4e7;
+      --muted: #cbd5e1;
+      --blue-btn: #2563eb;
+      --blue-btn-border: #3b82f6;
       --ida: #38bdf8;
+      --ida-bg: #0c4a6e;
+      --ida-fg: #e0f2fe;
       --reg: #34d399;
-      --accent: #e4e4e7;
-      --sos: #ef4444;
-      --sos-bg: rgba(239, 68, 68, 0.12);
+      --reg-bg: #065f46;
+      --reg-fg: #d1fae5;
+      --sos: #dc2626;
+      --sos-bg: rgba(220, 38, 38, 0.18);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -34,21 +39,21 @@
       background: var(--bg);
       color: var(--fg);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-size: 14px;
-      line-height: 1.45;
+      font-size: 14.5px;
+      line-height: 1.48;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     }
-    body { padding-bottom: 74px; }
+    body { padding-bottom: 76px; }
     .tnum { font-variant-numeric: tabular-nums; }
 
-    /* Barra superior sticky: únicamente progreso + botón SOS */
+    /* Barra superior sticky: únicamente progreso + SOS */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(9, 9, 11, 0.88);
+      background: rgba(9, 9, 11, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
@@ -66,14 +71,14 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 12px;
-      color: var(--muted);
+      font-size: 12.5px;
+      color: var(--body);
       font-weight: 500;
     }
-    .prog-meta strong { color: var(--fg); font-weight: 600; }
+    .prog-meta strong { color: var(--fg); font-weight: 700; }
     .prog-track {
       width: 100%;
-      height: 5px;
+      height: 6px;
       background: var(--card-2);
       border-radius: 999px;
       overflow: hidden;
@@ -89,22 +94,21 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      height: 36px;
-      padding: 0 12px;
+      height: 38px;
+      padding: 0 13px;
       border-radius: 9px;
-      border: 1px solid rgba(239, 68, 68, 0.45);
+      border: 1px solid #ef4444;
       background: var(--sos-bg);
-      color: #fca5a5;
+      color: #fecaca;
       font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 700;
       letter-spacing: 0.02em;
       cursor: pointer;
       flex-shrink: 0;
     }
     .sos-trigger.active {
       background: var(--sos);
-      border-color: var(--sos);
       color: #ffffff;
     }
 
@@ -120,40 +124,78 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 13px 14px;
+      padding: 14px;
     }
-    .card.is-done {
-      opacity: 0.55;
-      border-color: #1f2937;
+
+    /* Tarjeta colapsada cuando el corredor ya pasó */
+    .card-collapsed {
+      background: #101014;
+      border: 1px solid #1f2937;
+      border-left: 3px solid var(--reg);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .collapsed-left {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .collapsed-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .collapsed-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--body);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .collapsed-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     /* Recordatorio anticalambres Km 20+ */
     .km20-reminder {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--ida);
+      background: #141c2b;
+      border: 1px solid #1e3a5f;
+      border-left: 3.5px solid var(--ida);
       border-radius: 10px;
       padding: 11px 13px;
-      margin: 4px 0;
+      margin: 2px 0;
     }
     .km20-title {
       display: flex;
       align-items: center;
       gap: 6px;
       font-size: 12px;
-      font-weight: 600;
-      color: var(--ida);
+      font-weight: 700;
+      color: #7dd3fc;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       margin-bottom: 4px;
     }
     .km20-text {
-      font-size: 13px;
-      color: var(--muted);
+      font-size: 13.5px;
+      color: var(--fg);
       margin: 0;
     }
 
-    /* Tarjetas de parada */
+    /* Etiquetas de color con alto contraste */
     .stop-top {
       display: flex;
       justify-content: space-between;
@@ -164,152 +206,162 @@
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 2px 7px;
+      padding: 3px 8px;
       border-radius: 6px;
-      font-size: 11.5px;
-      font-weight: 600;
-      background: var(--card-2);
-      color: var(--fg);
-      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      background: #27272f;
+      color: #ffffff;
+      border: 1px solid #3f3f4a;
     }
-    .badge-ida { color: var(--ida); border-color: rgba(56, 189, 248, 0.3); background: rgba(56, 189, 248, 0.08); }
-    .badge-reg { color: var(--reg); border-color: rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.08); }
+    .badge-ida {
+      background: var(--ida-bg);
+      color: var(--ida-fg);
+      border-color: #0284c7;
+    }
+    .badge-reg {
+      background: var(--reg-bg);
+      color: var(--reg-fg);
+      border-color: #059669;
+    }
 
-    .stop-name { font-size: 15.5px; font-weight: 600; margin: 6px 0 2px; letter-spacing: -0.01em; }
-    .stop-side { font-size: 12.5px; color: var(--subtle); }
+    .stop-name { font-size: 16px; font-weight: 700; margin: 7px 0 2px; letter-spacing: -0.01em; color: var(--fg); }
+    .stop-side { font-size: 13px; color: var(--muted); }
 
-    .chk-pill {
+    /* Botón de validar paso (checkpoint) */
+    .pass-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      height: 36px;
-      padding: 0 11px;
-      border-radius: 8px;
+      gap: 6px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 9px;
       background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--muted);
+      border: 1px solid #3f3f4a;
+      color: var(--fg);
+      font-family: inherit;
       font-size: 12.5px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       user-select: none;
       flex-shrink: 0;
     }
-    .chk-pill.checked {
-      border-color: rgba(52, 211, 153, 0.45);
-      color: var(--reg);
-      background: rgba(52, 211, 153, 0.08);
+    .pass-btn.passed {
+      background: var(--reg-bg);
+      border-color: var(--reg);
+      color: var(--reg-fg);
     }
-    .chk-pill input { display: none; }
 
     .bag-box {
-      margin: 10px 0;
-      padding: 10px 12px;
+      margin: 11px 0;
+      padding: 11px 12px;
       border-radius: 9px;
       background: var(--card-2);
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--blue-btn-border);
+    }
+    .bag-box.reg-box {
+      border-left-color: var(--reg);
     }
     .bag-label {
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 11.5px;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--subtle);
+      color: var(--muted);
     }
     .bag-val {
-      font-size: 13.5px;
-      font-weight: 500;
+      font-size: 14.5px;
+      font-weight: 600;
       color: var(--fg);
-      margin-top: 2px;
+      margin-top: 3px;
     }
     .moto-line {
       display: flex;
       align-items: flex-start;
-      gap: 7px;
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-bottom: 10px;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--body);
+      margin-bottom: 11px;
     }
-    .moto-line svg { flex-shrink: 0; margin-top: 2px; color: var(--subtle); }
+    .moto-line svg { flex-shrink: 0; margin-top: 3px; color: var(--ida); }
 
-    /* Botones minimalistas */
+    /* Botones con alto contraste */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 8px;
       width: 100%;
-      min-height: 40px;
-      padding: 8px 12px;
+      min-height: 42px;
+      padding: 9px 14px;
       border-radius: 9px;
       font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
+      font-size: 13.5px;
+      font-weight: 600;
       text-decoration: none;
       cursor: pointer;
       border: 1px solid var(--border);
       background: var(--card-2);
       color: var(--fg);
-      transition: background 0.15s;
     }
-    .btn-primary {
-      background: var(--fg);
-      color: var(--bg);
-      border-color: var(--fg);
-      font-weight: 600;
+    .btn-blue {
+      background: var(--blue-btn);
+      border-color: var(--blue-btn-border);
+      color: #ffffff;
     }
     .btn-danger {
       background: var(--sos);
-      border-color: var(--sos);
+      border-color: #ef4444;
       color: #ffffff;
-      font-weight: 600;
+      font-weight: 700;
     }
     .btn-ghost {
       background: transparent;
-      color: var(--subtle);
+      color: var(--muted);
       border-color: var(--border);
     }
 
     details.alt-acc {
-      margin-top: 8px;
-      padding-top: 7px;
+      margin-top: 9px;
+      padding-top: 8px;
       border-top: 1px solid var(--border-soft);
-      font-size: 12.5px;
-      color: var(--subtle);
+      font-size: 13px;
+      color: var(--body);
     }
     details.alt-acc summary {
       cursor: pointer;
       list-style: none;
       font-weight: 500;
+      color: var(--muted);
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
     details.alt-acc summary::-webkit-details-marker { display: none; }
-    details.alt-acc summary::after { content: "+"; font-size: 14px; color: var(--subtle); }
+    details.alt-acc summary::after { content: "+"; font-size: 15px; color: var(--muted); }
     details.alt-acc[open] summary::after { content: "−"; }
 
-    /* Pestaña 2: Plan de carrera (mitad pantalla gráfico + mitad detalle) */
-    .plan-graphic-card {
-      padding: 11px 12px;
-    }
+    /* Pestaña 2: Plan de carrera (media pantalla) */
+    .plan-graphic-card { padding: 11px 12px; }
     .plan-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 6px;
     }
-    .plan-title { font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; }
+    .plan-title { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
     .plan-legend {
       display: flex;
       gap: 10px;
-      font-size: 11.5px;
-      color: var(--muted);
+      font-size: 12px;
+      color: var(--body);
     }
-    .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
     .graphic-box {
-      height: 38dvh;
+      height: 37dvh;
       min-height: 215px;
-      max-height: 265px;
+      max-height: 260px;
       width: 100%;
       display: flex;
       align-items: center;
@@ -322,31 +374,31 @@
       user-select: none;
     }
 
-    /* Checklist Sábado */
+    /* Checklist Sábado y SOS con texto claro de alta legibilidad */
     .sec-head {
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--subtle);
-      margin: 0 0 8px 0;
+      color: var(--muted);
+      margin: 0 0 9px 0;
     }
     .chk-row {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      padding: 10px 2px;
+      padding: 11px 2px;
       border-bottom: 1px solid var(--border-soft);
       cursor: pointer;
-      font-size: 13.5px;
+      font-size: 14px;
       color: var(--fg);
     }
     .chk-row:last-child { border-bottom: none; }
     .chk-box {
-      width: 18px;
-      height: 18px;
+      width: 19px;
+      height: 19px;
       border-radius: 5px;
-      border: 1.5px solid var(--subtle);
+      border: 1.5px solid var(--muted);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -357,42 +409,42 @@
     .chk-row.done .chk-box {
       background: var(--reg);
       border-color: var(--reg);
-      color: var(--bg);
+      color: #052e16;
     }
     .chk-row.done span {
       text-decoration: line-through;
-      color: var(--subtle);
+      color: #94a3b8;
     }
 
-    /* Acordeones Guía */
     details.guide-acc {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 13px 14px;
     }
     details.guide-acc summary {
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 14.5px;
+      font-weight: 700;
       cursor: pointer;
       list-style: none;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      color: var(--fg);
     }
     details.guide-acc summary::-webkit-details-marker { display: none; }
-    details.guide-acc summary::after { content: "+"; font-size: 16px; color: var(--subtle); font-weight: 400; }
+    details.guide-acc summary::after { content: "+"; font-size: 16px; color: var(--muted); }
     details.guide-acc[open] summary::after { content: "−"; }
     .guide-body {
       margin-top: 10px;
       padding-top: 10px;
       border-top: 1px solid var(--border-soft);
-      font-size: 13px;
-      color: var(--muted);
+      font-size: 13.5px;
+      color: var(--body);
     }
-    .guide-body ul { padding-left: 16px; margin: 4px 0; }
-    .guide-body li { margin-bottom: 6px; }
-    .guide-body strong { color: var(--fg); font-weight: 600; }
+    .guide-body ul { padding-left: 17px; margin: 4px 0; }
+    .guide-body li { margin-bottom: 7px; }
+    .guide-body strong { color: var(--fg); font-weight: 700; }
 
     /* Navegación inferior minimalista */
     .bottom-nav {
@@ -401,7 +453,7 @@
       left: 0;
       right: 0;
       z-index: 40;
-      background: rgba(18, 18, 21, 0.94);
+      background: rgba(18, 18, 22, 0.96);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
@@ -412,10 +464,10 @@
     .nav-btn {
       border: none;
       background: transparent;
-      color: var(--subtle);
-      height: 56px;
+      color: #94a3b8;
+      height: 58px;
       font-family: inherit;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 500;
       display: flex;
       flex-direction: column;
@@ -424,19 +476,19 @@
       gap: 4px;
       cursor: pointer;
     }
-    .nav-btn.active { color: var(--fg); font-weight: 600; }
+    .nav-btn.active { color: #ffffff; font-weight: 700; }
     .hidden { display: none !important; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   </style>
 </head>
 <body>
 
-  <!-- Barra sticky minimalista: únicamente Progreso + SOS -->
+  <!-- Barra sticky minimalista: únicamente progreso + SOS -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="prog-wrap">
         <div class="prog-meta">
-          <span>Avance de paradas</span>
+          <span>Puntos completados</span>
           <strong class="tnum" id="topProgText">0 / 10</strong>
         </div>
         <div class="prog-track">
@@ -444,60 +496,61 @@
         </div>
       </div>
       <button class="sos-trigger" id="sosBtn" onclick="toggleSos()">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         <span id="sosBtnLabel">SOS</span>
       </button>
     </div>
   </header>
 
-  <!-- PESTAÑA 1: RUTA POLY -->
+  <!-- PESTAÑA 1: PARADAS -->
   <main id="view-poly" class="wrap">
     <div id="polyCards" style="display:flex; flex-direction:column; gap:10px;"></div>
-    <button class="btn btn-ghost" onclick="resetChecks('poly')">Reiniciar paradas marcadas</button>
+    <button class="btn btn-ghost" onclick="resetChecks('poly')">Reiniciar todos los puntos</button>
   </main>
 
-  <!-- PESTAÑA 2: PLAN DE CARRERA (MITAD PANTALLA + DETALLE INMEDIATO ABAJO) -->
+  <!-- PESTAÑA 2: PLAN DE CARRERA (MITAD DE PANTALLA + TARJETA CON VALIDACIÓN DE PASO) -->
   <main id="view-mapa" class="wrap hidden">
     <div class="card plan-graphic-card">
       <div class="plan-header">
         <span class="plan-title">Plan de carrera</span>
         <div class="plan-legend">
-          <span><i class="dot" style="background:var(--ida)"></i>Ida</span>
-          <span><i class="dot" style="background:var(--reg)"></i>Regreso</span>
+          <span><i class="dot" style="background:var(--ida)"></i>Ida · Norte</span>
+          <span><i class="dot" style="background:var(--reg)"></i>Regreso · Sur</span>
         </div>
       </div>
       <div class="graphic-box">
-        <svg id="racePlanSvg" viewBox="0 0 340 240" preserveAspectRatio="xMidYMid meet"></svg>
+        <svg id="racePlanSvg" viewBox="0 0 340 242" preserveAspectRatio="xMidYMid meet"></svg>
       </div>
     </div>
 
     <div class="card" id="mapStopDetail"></div>
 
-    <a class="btn" href="https://www.google.com/maps/dir/4.733913,-74.130749/4.759513,-74.156018/4.788801,-74.195195/4.817210,-74.225374/4.850058,-74.273659/4.833250,-74.249254/4.814742,-74.222831/4.779350,-74.184220/4.754900,-74.151600/4.747681,-74.144279" target="_blank" rel="noopener noreferrer">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+    <a class="btn btn-blue" href="https://www.google.com/maps/dir/4.733913,-74.130749/4.759513,-74.156018/4.788801,-74.195195/4.817210,-74.225374/4.849707,-74.271877/4.833250,-74.249254/4.814742,-74.222831/4.779350,-74.184220/4.747681,-74.144279/4.727816,-74.126126" target="_blank" rel="noopener noreferrer">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
       <span>Abrir ruta completa (10 paradas) en Google Maps</span>
     </a>
   </main>
 
-  <!-- PESTAÑA 3: CHECKLIST SÁBADO (SIN PASO 0) -->
+  <!-- PESTAÑA 3: SÁBADO -->
   <main id="view-sabado" class="wrap hidden">
-    <div class="card" style="display:flex; justify-content:space-between; align-items:center; padding:11px 14px;">
-      <span style="font-size:13px; font-weight:600;">Alistamiento del sábado 26</span>
-      <span class="tnum" id="sabCount" style="font-size:12.5px; color:var(--muted);">0 / 0</span>
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center; padding:12px 14px;">
+      <span style="font-size:14px; font-weight:700;">Alistamiento del sábado 26</span>
+      <span class="tnum" id="sabCount" style="font-size:13px; font-weight:600; color:var(--body);">0 / 0</span>
     </div>
     <div id="sabadoContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
     <button class="btn btn-ghost" onclick="resetChecks('sab')">Reiniciar lista del sábado</button>
   </main>
 
-  <!-- PESTAÑA 4: GUÍA / PLAN MAESTRO -->
+  <!-- PESTAÑA 4: GUÍA -->
   <main id="view-plan" class="wrap hidden">
     <details class="guide-acc" open>
       <summary>1. Resumen operativo</summary>
       <div class="guide-body">
         <ul>
           <li><strong>Salida (6:00–6:30 a. m.):</strong> EDS Shell Auto Medellín (Km 0.5 vía Siberia, abierta 24 h, baños, tienda y café).</li>
+          <li><strong>Giro en El Rosal (Km 20,6):</strong> E4 queda 180 m antes del puente peatonal en el costado norte (Explanada Disensa El Cruce, Km 20,5); luego él cruza por el puente peatonal al costado sur y Poly retorna por el intercambiador elevado.</li>
           <li><strong>Peaje Siberia:</strong> En moto Poly pasa gratis por el carril lateral exclusivo de motocicletas (ida y regreso).</li>
-          <li><strong>Una sola moto:</strong> Cierre a los 42,3 km en EDS Terpel Terminal de Carga / OXXO (costado sur, 2 km antes del Puente de Guadua y sin peaje).</li>
+          <li><strong>Cierre (Km 42,3):</strong> Pasas por Terpel Terminal de Carga / OXXO en el Km 39,2 (E8) y los 42,3 km se cumplen llegando al Puente de Guadua (Calle 80 con Cra. 119, entrada a Bogotá).</li>
         </ul>
       </div>
     </details>
@@ -516,60 +569,60 @@
     </details>
 
     <details class="guide-acc">
-      <summary>3. Seguridad vial y cierre</summary>
+      <summary>3. Seguridad vial y regreso a casa</summary>
       <div class="guide-body">
         <ul>
           <li><strong>Visibilidad 6:00 a. m. (4–8 °C y niebla):</strong> Prenda reflectiva + luz blanca frontal + luz roja trasera. Correr por el borde exterior de la berma.</li>
-          <li><strong>Cero cruces a nivel:</strong> Ida siempre por costado norte, cruce al costado sur por el puente peatonal de Tierra Grata (Km 22,2) y regreso por costado sur.</li>
-          <li><strong>Al terminar en Terpel/OXXO:</strong> Caminar 3–5 min, secarse y poner ropa seca enseguida. Si hay mucha fatiga o calambres, pedir taxi/app desde el OXXO a casa y Poly lleva la moto sola.</li>
+          <li><strong>Cero cruces a nivel:</strong> Ida (Salida a E4) siempre en costado norte, cruce al costado sur únicamente por el puente peatonal de Tierra Grata y regreso (E5 a Meta) siempre en costado sur.</li>
+          <li><strong>Al terminar:</strong> Caminar 3–5 min, secarse y poner ropa seca enseguida. Si hay mucha fatiga o calambres, pedir taxi/app a casa y Poly lleva la moto sin pasajero.</li>
         </ul>
       </div>
     </details>
   </main>
 
-  <!-- VISTA SOS (DESPLEGABLE DESDE EL BOTÓN SUPERIOR) -->
+  <!-- VISTA SOS (CON ALTO CONTRASTE DE LECTURA) -->
   <main id="view-sos" class="wrap hidden">
-    <div class="card" style="border-color: rgba(239, 68, 68, 0.45);">
-      <div class="sec-head" style="color:#fca5a5;">Llamada directa de emergencia</div>
-      <div style="display:flex; flex-direction:column; gap:8px;">
+    <div class="card" style="border-color: #ef4444; background: #1a1113;">
+      <div class="sec-head" style="color:#fecaca;">Llamada directa de emergencia</div>
+      <div style="display:flex; flex-direction:column; gap:9px;">
         <a class="btn btn-danger" href="tel:123">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           <span>Llamar 123 (Emergencias / Ambulancia)</span>
         </a>
         <div class="grid-2">
-          <a class="btn" href="tel:3102613190">Concesión 1 · 310 261 3190</a>
-          <a class="btn" href="tel:3185577768">Concesión 2 · 318 557 7768</a>
+          <a class="btn btn-blue" href="tel:3102613190">Concesión · 310 261 3190</a>
+          <a class="btn btn-blue" href="tel:3185577768">Concesión · 318 557 7768</a>
         </div>
         <div class="grid-2">
-          <a class="btn" href="tel:%23508">#508 (Ambulancia/Grúa Claro)</a>
-          <a class="btn" href="tel:%23767">#767 (Policía Carreteras)</a>
+          <a class="btn" style="border-color:#3f3f4a;" href="tel:%23508">#508 (Ambulancia Claro)</a>
+          <a class="btn" style="border-color:#3f3f4a;" href="tel:%23767">#767 (Policía Vías)</a>
         </div>
       </div>
     </div>
 
     <div class="card">
-      <div class="sec-head">Urgencias 24 h cercanas (ruta en Maps)</div>
-      <div style="display:flex; flex-direction:column; gap:7px;">
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=ESE+Hospital+Santa+Matilde+Centro+de+Salud+El+Rosal" target="_blank" rel="noopener noreferrer">Centro de Salud El Rosal (Cra. 7 # 10-11) ↗</a>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Hospital+Nuestra+Senora+de+las+Mercedes+Funza" target="_blank" rel="noopener noreferrer">Hospital Las Mercedes — Funza ↗</a>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Hospital+Santa+Matilde+Madrid+Cundinamarca" target="_blank" rel="noopener noreferrer">Hospital Santa Matilde — Madrid ↗</a>
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Hospital+de+Engativa+Calle+80+Bogota" target="_blank" rel="noopener noreferrer">Hospital de Engativá — Bogotá Calle 80 ↗</a>
+      <div class="sec-head" style="color:#ffffff;">Urgencias 24 h cercanas (abrir ruta)</div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <a class="btn" style="justify-content:space-between; border-color:#3f3f4a;" href="https://www.google.com/maps/search/?api=1&query=ESE+Hospital+Santa+Matilde+Centro+de+Salud+El+Rosal" target="_blank" rel="noopener noreferrer"><span>Centro de Salud El Rosal (Cra. 7 # 10-11)</span><span>↗</span></a>
+        <a class="btn" style="justify-content:space-between; border-color:#3f3f4a;" href="https://www.google.com/maps/search/?api=1&query=Hospital+Nuestra+Senora+de+las+Mercedes+Funza" target="_blank" rel="noopener noreferrer"><span>Hospital Las Mercedes — Funza</span><span>↗</span></a>
+        <a class="btn" style="justify-content:space-between; border-color:#3f3f4a;" href="https://www.google.com/maps/search/?api=1&query=Hospital+Santa+Matilde+Madrid+Cundinamarca" target="_blank" rel="noopener noreferrer"><span>Hospital Santa Matilde — Madrid</span><span>↗</span></a>
+        <a class="btn" style="justify-content:space-between; border-color:#3f3f4a;" href="https://www.google.com/maps/search/?api=1&query=Hospital+de+Engativa+Calle+80+Bogota" target="_blank" rel="noopener noreferrer"><span>Hospital de Engativá — Bogotá Calle 80</span><span>↗</span></a>
       </div>
     </div>
 
     <div class="card">
-      <div class="sec-head">Criterios de atención médica urgente</div>
-      <ul style="padding-left:16px; margin:4px 0; font-size:13px; color:var(--muted);">
+      <div class="sec-head" style="color:#fde68a;">Señales para pedir atención médica urgente</div>
+      <ul style="padding-left:18px; margin:4px 0; font-size:14px; color:#ffffff; line-height:1.55;">
         <li>Dolor, opresión o ardor en el pecho, cuello o brazo.</li>
-        <li>Mareo intenso, visión borrosa o desmayo.</li>
+        <li>Mareo intenso, visión borrosa o sensación de desmayo.</li>
         <li>Confusión, respuestas incoherentes o pérdida de equilibrio.</li>
-        <li>Falta de aire intensa e inusual que no mejora al parar.</li>
+        <li>Falta de aire intensa e inusual que no cede al parar.</li>
         <li>Escalofríos severos con torpeza motora o vómitos repetidos.</li>
       </ul>
     </div>
   </main>
 
-  <!-- Barra de navegación inferior con íconos lineales minimalistas -->
+  <!-- Barra inferior con íconos lineales minimalistas -->
   <nav class="bottom-nav">
     <button class="nav-btn active" data-tab="poly" onclick="switchTab('poly')">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
@@ -597,99 +650,99 @@
         side: "Costado Norte · Km 0.5 vía Siberia",
         lat: 4.733913, lon: -74.130749,
         pouchTitle: "Salida · 6:00–6:30 a. m.",
-        pouch: "Baño, café/agua si hace falta, encender luces y salir con botella pequeña (250–350 ml).",
+        pouch: "Baños 24 h, café/agua si hace falta, encender luces y salir con botella pequeña (250–350 ml).",
         moto: "Llegan juntos desde casa en la moto (~30 min).",
         altSpot: "EDS Petrobras (90 m antes) o EDS Terpel (280 m adelante)."
       },
       {
-        id: 1, code: "E1", km: 4.3, leg: "ida",
+        id: 1, code: "E1", km: 4.0, leg: "ida",
         name: "EDS Primax Los Pinos",
         side: "Costado Norte · Pasando Glorieta Siberia",
         lat: 4.759513, lon: -74.156018,
         pouchTitle: "Bolsa E1 · ~31 g CHO",
         pouch: "25 g bocadillo + 1/2 banano (50 g) + botella de agua.",
-        moto: "Recto al occidente 4,3 km (~7 min, sin retorno).",
+        moto: "Recto al occidente 4,0 km (~6 min, sin retorno).",
         altSpot: "EDS Distracom Nueva Granada (750 m antes de Glorieta Siberia)."
       },
       {
-        id: 2, code: "E2", km: 10.1, leg: "ida",
+        id: 2, code: "E2", km: 9.5, leg: "ida",
         name: "EDS Terpel La Báscula",
         side: "Costado Norte · Pasando Peaje Siberia",
         lat: 4.788801, lon: -74.195195,
         pouchTitle: "Bolsa E2 · ~35 g CHO",
         pouch: "120 g papa cocida salada + 1/2 banano (50 g) + agua.",
-        moto: "Recto 5,8 km pasando gratis por carril de motos del Peaje Siberia (~8 min).",
-        altSpot: "Bahía Restaurante San Chorizo en La Punta (1,5 km adelante)."
+        moto: "Recto 5,5 km pasando gratis por carril de motos del Peaje Siberia (~7 min).",
+        altSpot: "Bahía Restaurante San Chorizo en La Punta (1,4 km adelante)."
       },
       {
-        id: 3, code: "E3", km: 15.1, leg: "ida",
+        id: 3, code: "E3", km: 14.1, leg: "ida",
         name: "EDS Petrobras La Madrileña",
         side: "Costado Norte · Puente Piedra",
         lat: 4.817210, lon: -74.225374,
         pouchTitle: "Bolsa E3 · ~39 g CHO",
-        pouch: "30 g bocadillo + 80 g papa salada + botella llena (sigue tramo de 7 km).",
-        moto: "Recto al occidente 5,0 km (~7 min, sin retorno).",
-        altSpot: "EDS Biomax Km 17 / Hotel Oasis (3,2 km adelante)."
+        pouch: "30 g bocadillo + 80 g papa salada + botella llena.",
+        moto: "Recto al occidente 4,6 km (~6 min, sin retorno).",
+        altSpot: "EDS Biomax Km 17 / Hotel Oasis (3,1 km adelante)."
       },
       {
-        id: 4, code: "E4 · Giro", km: 22.2, leg: "regreso",
-        name: "EDS Distracom San Jorge (Tierra Grata)",
-        side: "Costado Sur · Al pie del puente peatonal",
-        lat: 4.850058, lon: -74.273659,
+        id: 4, code: "E4", km: 20.5, leg: "ida",
+        name: "Explanada Disensa El Cruce (antes del puente peatonal)",
+        side: "Costado Norte · 180 m antes del giro de El Rosal",
+        lat: 4.849707, lon: -74.271877,
         pouchTitle: "Bolsa E4 · ~55 g CHO",
-        pouch: "30 g bocadillo + 100 g papa salada + 1/2 banano + agua + chequear estado.",
-        moto: "Recto 7,0 km, subes al puente elevado del Intercambiador El Rosal–Facatativá (único retorno a Bogotá) y entras a Distracom San Jorge (~11 min).",
-        altSpot: "Parador Tierra Grata (costado norte, antes del puente peatonal)."
+        pouch: "30 g bocadillo + 100 g papa salada + 1/2 banano + agua. A 180 m él sube el puente peatonal para girar.",
+        moto: "Recto al occidente 6,4 km y entras a la explanada amplia de Disensa antes de la rampa del intercambiador (~8 min).",
+        altSpot: "Fresas con Crema Opa's (150 m antes, Km 20,3) o entrada Vistta (Km 19,3)."
       },
       {
-        id: 5, code: "E5", km: 25.8, leg: "regreso",
+        id: 5, code: "E5", km: 24.1, leg: "regreso",
         name: "Parador El Fundador",
         side: "Costado Sur · Frente a Biomax Km 17",
         lat: 4.833250, lon: -74.249254,
         pouchTitle: "Bolsa E5 · ~36 g CHO",
         pouch: "25 g bocadillo + 80 g papa salada + agua.",
-        moto: "Recto hacia Bogotá 3,5 km (~5 min, sin retorno).",
-        altSpot: "Si estuviera cerrado temprano, avisar por celular y seguir a E6."
+        moto: "Sales de Disensa 190 m adelante, tomas la rampa del Intercambiador El Rosal–Facatativá (único retorno elevado a Bogotá) y bajas 3,3 km hasta El Fundador (~7 min).",
+        altSpot: "EDS Distracom San Jorge al pie sur del puente peatonal o seguir a E6."
       },
       {
-        id: 6, code: "E6", km: 29.6, leg: "regreso",
+        id: 6, code: "E6", km: 27.7, leg: "regreso",
         name: "EDS Primax Puente Piedra",
         side: "Costado Sur · Puente Piedra",
         lat: 4.814742, lon: -74.222831,
         pouchTitle: "Bolsa E6 · ~33 g CHO",
         pouch: "25 g bocadillo + 1/2 banano grande (60 g) + botella llena 500 ml.",
-        moto: "Recto hacia Bogotá 3,9 km (~6 min, sin retorno).",
+        moto: "Recto hacia Bogotá 3,6 km (~5 min, sin retorno).",
         altSpot: "Bahías de restaurantes contiguos en Puente Piedra."
       },
       {
-        id: 7, code: "E7", km: 35.2, leg: "regreso",
+        id: 7, code: "E7", km: 33.6, leg: "regreso",
         name: "Explanada pasando Peaje Siberia",
         side: "Costado Sur · Después del peaje sentido Bogotá",
         lat: 4.779350, lon: -74.184220,
         pouchTitle: "Bolsa E7 · ~43 g CHO",
         pouch: "30 g bocadillo + 100 g papa salada (o mandarina/banano de reserva) + agua.",
-        moto: "Recto hacia Bogotá 5,6 km; pasas gratis por el carril de motos del Peaje Siberia y esperas en la explanada amplia saliendo del peaje (~7 min).",
-        altSpot: "Bahía externa de acceso a Celta Trade Park (1,5 km más adelante)."
+        moto: "Recto hacia Bogotá 5,9 km; pasas gratis por el carril de motos del Peaje Siberia y esperas en la explanada saliendo del peaje (~8 min).",
+        altSpot: "Bahía externa de acceso a Celta Trade Park (1,5 km adelante)."
       },
       {
-        id: 8, code: "E8", km: 40.5, leg: "regreso",
-        name: "Bahía Zuca Plaza / Hotel GHL",
-        side: "Costado Sur · Pasando puente de Siberia",
-        lat: 4.754900, lon: -74.151600,
+        id: 8, code: "E8", km: 39.2, leg: "regreso",
+        name: "EDS Terpel Terminal de Carga / OXXO",
+        side: "Costado Sur · Pasando Siberia, antes del Río Bogotá",
+        lat: 4.747681, lon: -74.144279,
         pouchTitle: "Bolsa E8 · ~31 g CHO",
-        pouch: "25 g bocadillo + 1/2 banano (según apetito) + agua.",
-        moto: "Recto hacia Bogotá 5,3 km superando el puente de Siberia (~7 min).",
-        altSpot: "EDS Biomax Open Oil Siberia (justo al bajar puente de Siberia)."
+        pouch: "25 g bocadillo + 1/2 banano (según ganas faltando 3 km) + agua.",
+        moto: "Recto hacia Bogotá 5,6 km pasando el puente de Siberia y entrando por Vía Ingreso Terpel (~8 min).",
+        altSpot: "Bahía Zuca Plaza / Hotel GHL (1,1 km antes, Km 38,1)."
       },
       {
         id: 9, code: "Meta", km: 42.3, leg: "regreso",
-        name: "EDS Terpel Terminal de Carga / OXXO",
-        side: "Costado Sur · 2 km antes de Puente de Guadua",
-        lat: 4.747681, lon: -74.144279,
+        name: "Puente de Guadua · Entrada Calle 80 Bogotá",
+        side: "Costado Sur · Calle 80 con Cra. 119 (fin 42,3 km)",
+        lat: 4.727816, lon: -74.126126,
         pouchTitle: "Meta 42,3 km · Abrigo inmediato",
-        pouch: "Que camine 3–5 min, secarlo, ponerle ropa seca y chaqueta enseguida, agua y comida. Si está muy fatigado o acalambrado: pedir taxi/app desde aquí a casa.",
-        moto: "Recto hacia Bogotá 1,3 km (~3 min), entrando por Vía Ingreso Terpel.",
-        altSpot: "Explanada amplia frente a tienda OXXO Terminal de Carga."
+        pouch: "Que camine 3–5 min, secarlo, ponerle ropa seca y chaqueta enseguida, agua y comida. Si está muy fatigado o acalambrado: pedir taxi/app a casa.",
+        moto: "Recto hacia Bogotá 3,0 km cruzando el Río Bogotá y estacionando en bahía segura pasando Puente de Guadua (~6 min).",
+        altSpot: "Si deciden cerrar antes del Río Bogotá, completar los últimos metros dentro de la explanada del OXXO / Terpel Terminal de Carga."
       }
     ];
 
@@ -727,13 +780,14 @@
       }
     ];
 
-    let state = JSON.parse(localStorage.getItem("maraton_27dic_v2") || '{"poly":{},"sab":{}}');
+    let state = JSON.parse(localStorage.getItem("maraton_27dic_v3") || '{"poly":{},"sab":{}}');
+    let expandedPassed = {}; // permite expandir temporalmente una tarjeta ya pasada si Poly quiere consultarla
     let activeTab = "poly";
     let lastNonSosTab = "poly";
     let mapSelected = 0;
 
     function saveState() {
-      try { localStorage.setItem("maraton_27dic_v2", JSON.stringify(state)); } catch (e) {}
+      try { localStorage.setItem("maraton_27dic_v3", JSON.stringify(state)); } catch (e) {}
     }
 
     function updateTopProgress() {
@@ -764,35 +818,57 @@
       else switchTab("sos");
     }
 
-    const checkSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
-    const navArrowSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>`;
-    const extSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`;
+    const checkSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+    const circleCheckSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`;
+    const navArrowSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>`;
+    const extSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`;
+    const chevronDownSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`;
 
     function renderPoly() {
       const container = document.getElementById("polyCards");
       let html = "";
 
       stops.forEach(s => {
-        // Recordatorio anticalambres justo a partir del Km 20+ (antes de E4 · Km 22,2)
+        // Recordatorio anticalambres justo desde Km 20 en adelante (antes de E4 · Km 20,5)
         if (s.id === 4) {
           html += `
             <div class="km20-reminder">
               <div class="km20-title">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 <span>Km 20 en adelante · Regla anticalambres</span>
               </div>
-              <p class="km20-text">Desde aquí él se acalambra si se queda quieto esperando. Ten la <strong>bolsa abierta y la botella destapada en la mano antes de que llegue</strong> para entregarlas mientras camina por la estación, y cierra enseguida la bolsa térmica.</p>
+              <p class="km20-text">Desde aquí él se acalambra si se queda quieto esperando. Ten la <strong>bolsa abierta y la botella destapada en la mano antes de que llegue</strong> para entregarlas mientras camina, y cierra enseguida la bolsa térmica.</p>
             </div>
           `;
         }
 
-        const checked = !!state.poly[s.id];
+        const passed = !!state.poly[s.id];
+        const isOpenAnyway = !!expandedPassed[s.id];
         const badgeCls = s.leg === "ida" ? "badge-ida" : "badge-reg";
         const legLabel = s.leg === "ida" ? "Ida · Norte" : "Regreso · Sur";
         const gmaps = `https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lon}`;
 
+        // Si ya pasó y no está expandida manualmente -> vista compacta colapsada de una línea
+        if (passed && !isOpenAnyway) {
+          html += `
+            <div class="card-collapsed" onclick="toggleExpandPassed(${s.id})">
+              <div class="collapsed-left">
+                <div class="collapsed-meta tnum">
+                  <span>#${s.id} · ${s.code} · ${s.km} km</span>
+                </div>
+                <div class="collapsed-title">${s.name}</div>
+              </div>
+              <div class="collapsed-right">
+                <span class="badge badge-reg" style="gap:4px;">${checkSvg} Ya pasó</span>
+                <span style="color:var(--muted); display:inline-flex;">${chevronDownSvg}</span>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
         html += `
-          <div class="card ${checked ? 'is-done' : ''}">
+          <div class="card">
             <div class="stop-top">
               <div>
                 <div class="tag-row">
@@ -802,14 +878,13 @@
                 <div class="stop-name">${s.name}</div>
                 <div class="stop-side">${s.side}</div>
               </div>
-              <label class="chk-pill ${checked ? 'checked' : ''}">
-                <input type="checkbox" ${checked ? "checked" : ""} onchange="togglePoly(${s.id}, this.checked)" />
-                ${checked ? checkSvg : ""}
-                <span>${checked ? "Listo" : "Marcar"}</span>
-              </label>
+              <button class="pass-btn ${passed ? 'passed' : ''}" onclick="togglePass(${s.id})">
+                ${passed ? checkSvg : circleCheckSvg}
+                <span>${passed ? "Ya pasó" : "Confirmar paso"}</span>
+              </button>
             </div>
 
-            <div class="bag-box">
+            <div class="bag-box ${s.leg === 'regreso' ? 'reg-box' : ''}">
               <div class="bag-label">${s.pouchTitle}</div>
               <div class="bag-val">${s.pouch}</div>
             </div>
@@ -819,7 +894,7 @@
               <span>${s.moto}</span>
             </div>
 
-            <a class="btn btn-primary" href="${gmaps}" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-blue" href="${gmaps}" target="_blank" rel="noopener noreferrer">
               <span>Abrir ${s.code} en Google Maps</span>
               ${extSvg}
             </a>
@@ -828,6 +903,8 @@
               <summary>Punto alternativo</summary>
               <div style="padding-top:6px;">${s.altSpot}</div>
             </details>
+
+            ${passed ? `<button class="btn btn-ghost" style="margin-top:8px; min-height:34px; font-size:12.5px;" onclick="toggleExpandPassed(${s.id})">Contraer tarjeta ▲</button>` : ""}
           </div>
         `;
       });
@@ -836,90 +913,110 @@
       updateTopProgress();
     }
 
-    function togglePoly(id, val) {
-      state.poly[id] = val;
-      saveState();
+    function toggleExpandPassed(id) {
+      expandedPassed[id] = !expandedPassed[id];
       renderPoly();
     }
 
-    // Plan de carrera compacto (mitad superior de la pantalla, 240px viewBox, sin perfil de altitud)
+    function togglePass(id) {
+      const nextVal = !state.poly[id];
+      state.poly[id] = nextVal;
+      if (nextVal) expandedPassed[id] = false; // al marcar "Confirmar paso", se contrae automáticamente
+      saveState();
+      renderPoly();
+      if (activeTab === "mapa") renderRacePlan();
+    }
+
+    // Plan de carrera simétrico (5 puntos Ida a la derecha antes del giro, 5 puntos Regreso a la izquierda)
     function renderRacePlan() {
       const svg = document.getElementById("racePlanSvg");
-      const xIda = 205, xReg = 135;
+      const xIda = 204, xReg = 136;
 
-      // Posiciones Y compactas y bien espaciadas para que los 10 puntos entren en media pantalla sin solaparse
+      // 5 filas limpias a cada lado (E4 queda antes del giro arriba a la derecha)
       const yPos = {
-        4: 36,   // Giro E4 (arriba)
-        5: 68,   // E5 (25.8k)
-        3: 82,   // E3 (15.1k)
-        6: 102,  // E6 (29.6k)
-        2: 128,  // E2 (10.1k)
-        7: 136,  // E7 (35.2k - Peaje)
-        8: 170,  // E8 (40.5k)
-        1: 172,  // E1 (4.3k)
-        9: 204,  // Meta (42.3k)
-        0: 212   // Salida (0.0k)
+        4: 48,   // E4 (20.5k - antes del giro, derecha)
+        5: 56,   // E5 (24.1k - izquierda)
+        3: 88,   // E3 (14.1k - derecha)
+        6: 96,   // E6 (27.7k - izquierda)
+        2: 128,  // E2 (9.5k - derecha)
+        7: 136,  // E7 (33.6k - izquierda)
+        1: 168,  // E1 (4.0k - derecha)
+        8: 176,  // E8 (39.2k - izquierda)
+        0: 208,  // Salida (0.0k - derecha)
+        9: 212   // Meta (42.3k - izquierda)
       };
 
       let html = `
-        <text x="170" y="14" text-anchor="middle" font-size="10.5" font-weight="600" fill="#71717a">GIRO EL ROSAL · TIERRA GRATA (22,2 KM)</text>
-        <text x="170" y="234" text-anchor="middle" font-size="10.5" font-weight="600" fill="#71717a">BOGOTÁ · CALLE 80</text>
+        <text x="170" y="14" text-anchor="middle" font-size="10.5" font-weight="700" fill="#cbd5e1">GIRO PUENTE PEATONAL EL ROSAL (20,6 KM)</text>
+        <text x="170" y="236" text-anchor="middle" font-size="10.5" font-weight="700" fill="#cbd5e1">BOGOTÁ · CALLE 80</text>
 
-        <!-- Eje separador central -->
-        <line x1="170" y1="28" x2="170" y2="218" stroke="#27272a" stroke-dasharray="3 3" stroke-width="1.2" />
+        <!-- Separador central -->
+        <line x1="170" y1="30" x2="170" y2="220" stroke="#2a2a32" stroke-dasharray="3 3" stroke-width="1.2" />
 
-        <!-- Carril Ida (derecha, subiendo) -->
-        <line x1="${xIda}" y1="${yPos[0]}" x2="${xIda}" y2="${yPos[4]}" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
+        <!-- Carril Ida (derecha, subiendo hasta el puente en y=36) -->
+        <line x1="${xIda}" y1="${yPos[0]}" x2="${xIda}" y2="36" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
 
-        <!-- Curva puente peatonal en E4 -->
-        <path d="M ${xIda} ${yPos[4]} C ${xIda} 20, ${xReg} 20, ${xReg} ${yPos[4]}" fill="none" stroke="#fafafa" stroke-width="2" />
+        <!-- Puente peatonal de giro arriba (y=36) -->
+        <path d="M ${xIda} 36 C ${xIda} 19, ${xReg} 19, ${xReg} 36" fill="none" stroke="#ffffff" stroke-width="2.2" />
 
-        <!-- Carril Regreso (izquierda, bajando) -->
-        <line x1="${xReg}" y1="${yPos[4]}" x2="${xReg}" y2="${yPos[9]}" stroke="#34d399" stroke-width="3" stroke-dasharray="5 3.5" stroke-linecap="round" />
+        <!-- Carril Regreso (izquierda, bajando desde y=36) -->
+        <line x1="${xReg}" y1="36" x2="${xReg}" y2="${yPos[9]}" stroke="#34d399" stroke-width="3" stroke-dasharray="5 3.5" stroke-linecap="round" />
       `;
 
       stops.forEach(s => {
-        const isIda = s.id < 4;
+        const isIda = s.leg === "ida";
         const cx = isIda ? xIda : xReg;
         const cy = yPos[s.id];
         const isSel = s.id === mapSelected;
-        const color = isIda ? "#38bdf8" : "#34d399";
+        const passed = !!state.poly[s.id];
+        const color = passed ? "#22c55e" : (isIda ? "#38bdf8" : "#34d399");
         const lx = isIda ? cx + 15 : cx - 15;
         const anchor = isIda ? "start" : "end";
+        const labelTxt = `${passed ? '✓ ' : ''}${s.code} · ${s.km}k`;
 
         html += `
           <g style="cursor:pointer" onclick="selectMapStop(${s.id})">
             <circle cx="${cx}" cy="${cy}" r="16" fill="transparent" />
-            ${isSel ? `<circle cx="${cx}" cy="${cy}" r="13.5" fill="none" stroke="#fafafa" stroke-width="1.6" />` : ""}
-            <circle cx="${cx}" cy="${cy}" r="${isSel ? 9.5 : 8}" fill="${color}" stroke="#121215" stroke-width="1.8" />
-            <text x="${cx}" y="${cy + 3.5}" text-anchor="middle" font-size="10" font-weight="700" fill="#09090b">${s.id}</text>
-            <text x="${lx}" y="${cy + 3.5}" text-anchor="${anchor}" font-size="11" font-weight="${isSel ? '700' : '500'}" fill="${isSel ? '#fafafa' : '#a1a1aa'}">${s.code} · ${s.km}k</text>
+            ${isSel ? `<circle cx="${cx}" cy="${cy}" r="13.5" fill="none" stroke="#ffffff" stroke-width="1.8" />` : ""}
+            <circle cx="${cx}" cy="${cy}" r="${isSel ? 9.5 : 8.2}" fill="${color}" stroke="#131317" stroke-width="1.8" opacity="${passed && !isSel ? '0.65' : '1'}" />
+            <text x="${cx}" y="${cy + 3.5}" text-anchor="middle" font-size="10" font-weight="700" fill="#09090b">${passed ? '✓' : s.id}</text>
+            <text x="${lx}" y="${cy + 3.8}" text-anchor="${anchor}" font-size="11" font-weight="${isSel ? '700' : '500'}" fill="${isSel ? '#ffffff' : (passed ? '#86efac' : '#e4e4e7')}">${labelTxt}</text>
           </g>
         `;
       });
 
       svg.innerHTML = html;
 
-      // Panel inferior inmediato (mitad inferior de la pantalla)
+      // Tarjeta inferior en Plan de carrera CON botón de Confirmar paso / Ya pasó
       const p = stops[mapSelected];
+      const passed = !!state.poly[p.id];
       const badgeCls = p.leg === "ida" ? "badge-ida" : "badge-reg";
       const legLabel = p.leg === "ida" ? "Ida · Norte" : "Regreso · Sur";
+
       document.getElementById("mapStopDetail").innerHTML = `
-        <div class="tag-row">
-          <span class="badge tnum">#${p.id} · ${p.code} · ${p.km} km</span>
-          <span class="badge ${badgeCls}">${legLabel}</span>
+        <div class="stop-top">
+          <div>
+            <div class="tag-row">
+              <span class="badge tnum">#${p.id} · ${p.code} · ${p.km} km</span>
+              <span class="badge ${badgeCls}">${legLabel}</span>
+            </div>
+            <div class="stop-name">${p.name}</div>
+            <div class="stop-side">${p.side}</div>
+          </div>
+          <button class="pass-btn ${passed ? 'passed' : ''}" onclick="togglePass(${p.id})">
+            ${passed ? checkSvg : circleCheckSvg}
+            <span>${passed ? "Ya pasó" : "Confirmar paso"}</span>
+          </button>
         </div>
-        <div class="stop-name">${p.name}</div>
-        <div class="stop-side">${p.side}</div>
-        <div class="bag-box" style="margin:8px 0;">
+        <div class="bag-box ${p.leg === 'regreso' ? 'reg-box' : ''}" style="margin:9px 0;">
           <div class="bag-label">${p.pouchTitle}</div>
           <div class="bag-val">${p.pouch}</div>
         </div>
-        <div class="moto-line" style="margin-bottom:9px;">
+        <div class="moto-line" style="margin-bottom:10px;">
           ${navArrowSvg}
           <span>${p.moto}</span>
         </div>
-        <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}" target="_blank" rel="noopener noreferrer">
+        <a class="btn btn-blue" href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}" target="_blank" rel="noopener noreferrer">
           <span>Abrir ${p.code} en Google Maps</span>
           ${extSvg}
         </a>
@@ -959,7 +1056,7 @@
     }
 
     function resetChecks(which) {
-      if (which === "poly") { state.poly = {}; saveState(); renderPoly(); }
+      if (which === "poly") { state.poly = {}; expandedPassed = {}; saveState(); renderPoly(); if (activeTab === "mapa") renderRacePlan(); }
       if (which === "sab") { state.sab = {}; saveState(); renderSabado(); }
     }
 

@@ -70,24 +70,24 @@
 
 - **0. SALIDA (Km 0,0 · Costado Norte):** **EDS Shell Auto Medellín** (Km 0.5 vía Siberia) — [Mapa](https://www.google.com/maps/search/?api=1&query=4.733913,-74.130749)  
   *Moto:* Llegan juntos (~30 min). *Acción:* Baño, prender luces, GPS y salir con botella pequeña (250–350 ml). *Confianza:* Alta.
-- **1. ENCUENTRO 1 (Km 4,3 · Costado Norte):** **EDS Primax Los Pinos** (pasando Glorieta Siberia) — [Mapa](https://www.google.com/maps/search/?api=1&query=4.759513,-74.156018) *(Alt: Distracom Nueva Granada 750 m antes)*  
-  *Moto:* Recto al occidente 4,3 km (~7 min, sin retorno). *Bolsa E1:* 25 g bocadillo + 1/2 banano (50 g) + agua (~31 g CHO). *Confianza:* Alta.
-- **2. ENCUENTRO 2 (Km 10,1 · Costado Norte):** **EDS Terpel La Báscula** (pasando Peaje Siberia) — [Mapa](https://www.google.com/maps/search/?api=1&query=4.788801,-74.195195) *(Alt: Rest. San Chorizo Km 11,6)*  
-  *Moto:* Recto 5,8 km por carril gratis de motos en peaje (~8 min). *Bolsa E2:* 120 g papa salada + 1/2 banano (50 g) + agua (~35 g CHO). *Confianza:* Alta.
-- **3. ENCUENTRO 3 (Km 15,1 · Costado Norte):** **EDS Petrobras La Madrileña** (Puente Piedra) — [Mapa](https://www.google.com/maps/search/?api=1&query=4.817210,-74.225374) *(Alt: EDS Biomax Km 17)*  
-  *Moto:* Recto al occidente 5,0 km (~7 min). *Bolsa E3:* 30 g bocadillo + 80 g papa salada + botella llena (~39 g CHO). *Confianza:* Alta.
-- **4. ENCUENTRO 4 / GIRO (Km 22,2 · Costado Sur):** **EDS Distracom San Jorge** (al bajar puente peatonal Tierra Grata) — [Mapa](https://www.google.com/maps/search/?api=1&query=4.850058,-74.273659) *(Alt: Parador Tierra Grata lado norte)*  
-  *Moto:* Recto 7,0 km + **único retorno elevado en intercambiador El Rosal** (~11 min). *Bolsa E4:* 30 g bocadillo + 100 g papa + 1/2 banano + agua (~55 g CHO). *Confianza:* Alta.
-- **5. ENCUENTRO 5 (Km 25,8 · Costado Sur):** **Parador El Fundador** (frente a Biomax Km 17) — [Mapa](https://www.google.com/maps/search/?api=1&query=4.833250,-74.249254) *(Alt: seguir a E6 si está cerrado)*  
-  *Moto:* Recto hacia Bogotá 3,5 km (~5 min). *Bolsa E5:* 25 g bocadillo + 80 g papa salada + agua (~36 g CHO). *Confianza:* Media-Alta (mirar apertura).
-- **6. ENCUENTRO 6 (Km 29,6 · Costado Sur):** **EDS Primax Puente Piedra** — [Mapa](https://www.google.com/maps/search/?api=1&query=4.814742,-74.222831) *(Alt: bahías contiguas)*  
-  *Moto:* Recto hacia Bogotá 3,9 km (~6 min). *Bolsa E6:* 25 g bocadillo + 1/2 banano grande (60 g) + botella llena (~33 g CHO). *Confianza:* Alta.
-- **7. ENCUENTRO 7 (Km 35,2 · Costado Sur):** **Explanada pasando Peaje Siberia (sentido Bogotá)** — [Mapa](https://www.google.com/maps/search/?api=1&query=4.779350,-74.184220) *(Alt: bahía externa Celta Trade Park 1,5 km adelante)*  
-  *Moto:* Recto hacia Bogotá 5,6 km pasando gratis por carril motos del Peaje Siberia y esperando saliendo del peaje (~7 min). *Bolsa E7:* 30 g bocadillo + 100 g papa salada + agua (~43 g CHO). *Confianza:* Alta.
-- **8. ENCUENTRO 8 (Km 40,5 · Costado Sur):** **Bahía Zuca Plaza / Hotel GHL** (pasando Siberia) — [Mapa](https://www.google.com/maps/search/?api=1&query=4.754900,-74.151600) *(Alt: Biomax Open Oil bajando puente Siberia)*  
-  *Moto:* Recto hacia Bogotá 5,3 km (~7 min). *Bolsa E8:* 25 g bocadillo + 1/2 banano (según ganas) + agua (~31 g CHO). *Confianza:* Alta.
-- **9. META (Km 42,3 · Costado Sur):** **EDS Terpel Terminal de Carga / OXXO** — [Mapa](https://www.google.com/maps/search/?api=1&query=4.747681,-74.144279)  
-  *Moto:* Recto hacia Bogotá 1,3 km (~3 min). *Acción:* Caminar 3–5 min, secarse, ropa seca + abrigo, agua y comida post-meta. *Confianza:* Alta.
+- **1. ENCUENTRO 1 (Km 4,0 · Costado Norte):** **EDS Primax Los Pinos** (pasando Glorieta Siberia) — [Mapa](https://www.google.com/maps/search/?api=1&query=4.759513,-74.156018) *(Alt: Distracom Nueva Granada 750 m antes)*  
+  *Moto:* Recto al occidente 4,0 km (~6 min, sin retorno). *Bolsa E1:* 25 g bocadillo + 1/2 banano (50 g) + agua (~31 g CHO). *Confianza:* Alta.
+- **2. ENCUENTRO 2 (Km 9,5 · Costado Norte):** **EDS Terpel La Báscula** (pasando Peaje Siberia) — [Mapa](https://www.google.com/maps/search/?api=1&query=4.788801,-74.195195) *(Alt: Rest. San Chorizo Km 10,9)*  
+  *Moto:* Recto 5,5 km por carril gratis de motos en peaje (~7 min). *Bolsa E2:* 120 g papa salada + 1/2 banano (50 g) + agua (~35 g CHO). *Confianza:* Alta.
+- **3. ENCUENTRO 3 (Km 14,1 · Costado Norte):** **EDS Petrobras La Madrileña** (Puente Piedra) — [Mapa](https://www.google.com/maps/search/?api=1&query=4.817210,-74.225374) *(Alt: EDS Biomax Km 17)*  
+  *Moto:* Recto al occidente 4,6 km (~6 min). *Bolsa E3:* 30 g bocadillo + 80 g papa salada + botella llena (~39 g CHO). *Confianza:* Alta.
+- **4. ENCUENTRO 4 / ANTES DEL GIRO (Km 20,5 · Costado Norte):** **Explanada Disensa El Cruce** (180 m antes del puente peatonal de Tierra Grata / El Rosal) — [Mapa](https://www.google.com/maps/search/?api=1&query=4.849707,-74.271877) *(Alt: Fresas con Crema Opa's 150 m antes, Km 20,3)*  
+  *Moto:* Recto al occidente 6,4 km entrando a la explanada frontal amplia de Disensa antes de la rampa del intercambiador (~8 min). *Bolsa E4:* 30 g bocadillo + 100 g papa + 1/2 banano + agua (~55 g CHO). Luego avanzas 180 m y cruzas el puente peatonal al costado sur. *Confianza:* Alta.
+- **5. ENCUENTRO 5 (Km 24,1 · Costado Sur):** **Parador El Fundador** (frente a Biomax Km 17) — [Mapa](https://www.google.com/maps/search/?api=1&query=4.833250,-74.249254) *(Alt: seguir a E6 si está cerrado)*  
+  *Moto:* Avanza 190 m al **Intercambiador El Rosal–Facatativá (único retorno elevado a Bogotá)** y baja 3,3 km (~7 min). *Bolsa E5:* 25 g bocadillo + 80 g papa salada + agua (~36 g CHO). *Confianza:* Media-Alta.
+- **6. ENCUENTRO 6 (Km 27,7 · Costado Sur):** **EDS Primax Puente Piedra** — [Mapa](https://www.google.com/maps/search/?api=1&query=4.814742,-74.222831) *(Alt: bahías contiguas)*  
+  *Moto:* Recto hacia Bogotá 3,6 km (~5 min). *Bolsa E6:* 25 g bocadillo + 1/2 banano grande (60 g) + botella llena (~33 g CHO). *Confianza:* Alta.
+- **7. ENCUENTRO 7 (Km 33,6 · Costado Sur):** **Explanada pasando Peaje Siberia (sentido Bogotá)** — [Mapa](https://www.google.com/maps/search/?api=1&query=4.779350,-74.184220) *(Alt: bahía externa Celta Trade Park 1,5 km adelante)*  
+  *Moto:* Recto hacia Bogotá 5,9 km pasando gratis por carril motos del Peaje Siberia y esperando saliendo del peaje (~8 min). *Bolsa E7:* 30 g bocadillo + 100 g papa salada + agua (~43 g CHO). *Confianza:* Alta.
+- **8. ENCUENTRO 8 (Km 39,2 · Costado Sur):** **EDS Terpel Terminal de Carga / OXXO** (pasando Siberia, antes del Río Bogotá) — [Mapa](https://www.google.com/maps/search/?api=1&query=4.747681,-74.144279) *(Alt: Bahía Zuca Plaza / Hotel GHL Km 38,1)*  
+  *Moto:* Recto hacia Bogotá 5,6 km entrando por `Vía Ingreso Terpel` (~8 min). *Bolsa E8:* 25 g bocadillo + 1/2 banano (según ganas) + agua (~31 g CHO). *Confianza:* Alta.
+- **9. META (Km 42,3 · Costado Sur):** **Puente de Guadua · Entrada Calle 80 Bogotá** (Calle 80 con Cra. 119) — [Mapa](https://www.google.com/maps/search/?api=1&query=4.727816,-74.126126)  
+  *Moto:* Recto hacia Bogotá 3,0 km cruzando el Río Bogotá hasta bahía segura pasando Puente de Guadua (~6 min). *Acción:* Caminar 3–5 min, secarse, ropa seca + abrigo, agua y comida post-meta. *Confianza:* Alta.
 
 ---
 

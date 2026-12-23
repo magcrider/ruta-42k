@@ -14,41 +14,41 @@
 - [ ] **0. SALIDA (Km 0,0 — Costado Norte):** **EDS Shell Auto Medellín** (Km 0.5 vía Siberia) — [Abrir Mapa](https://www.google.com/maps/search/?api=1&query=4.733913,-74.130749)  
   *Baños, café/agua si hace falta y salida del corredor con su botella pequeña.*
 
-- [ ] **1. ENCUENTRO 1 (Km 4,3 — Costado Norte):** **EDS Primax Los Pinos** (justo pasando Glorieta Siberia) — [Abrir Mapa](https://www.google.com/maps/search/?api=1&query=4.759513,-74.156018)  
-  *Ruta moto:* Recto 4,3 km hacia El Rosal (~7 min, sin retorno). *(Alternativa 750 m antes: Distracom Nueva Granada).*  
+- [ ] **1. ENCUENTRO 1 (Km 4,0 — Costado Norte):** **EDS Primax Los Pinos** (justo pasando Glorieta Siberia) — [Abrir Mapa](https://www.google.com/maps/search/?api=1&query=4.759513,-74.156018)  
+  *Ruta moto:* Recto 4,0 km hacia El Rosal (~6 min, sin retorno). *(Alternativa 750 m antes: Distracom Nueva Granada).*  
   *Tener en la mano:* **Bolsa E1** (`25 g bocadillo` + `1/2 banano`) + botella de agua.
 
-- [ ] **2. ENCUENTRO 2 (Km 10,1 — Costado Norte):** **EDS Terpel La Báscula** (pasando Peaje Siberia) — [Abrir Mapa](https://www.google.com/maps/search/?api=1&query=4.788801,-74.195195)  
-  *Ruta moto:* Recto 5,8 km pasando carril gratis de motos del peaje (~8 min). *(Alternativa 1,5 km adelante: Rest. San Chorizo).*  
+- [ ] **2. ENCUENTRO 2 (Km 9,5 — Costado Norte):** **EDS Terpel La Báscula** (pasando Peaje Siberia) — [Abrir Mapa](https://www.google.com/maps/search/?api=1&query=4.788801,-74.195195)  
+  *Ruta moto:* Recto 5,5 km pasando carril gratis de motos del peaje (~7 min). *(Alternativa 1,4 km adelante: Rest. San Chorizo).*  
   *Tener en la mano:* **Bolsa E2** (`120 g papa salada` + `1/2 banano`) + agua.
 
-- [ ] **3. ENCUENTRO 3 (Km 15,1 — Costado Norte):** **EDS Petrobras La Madrileña** (Puente Piedra) — [Abrir Mapa](https://www.google.com/maps/search/?api=1&query=4.817210,-74.225374)  
-  *Ruta moto:* Recto 5,0 km (~7 min). *(Alternativa o punto extra: EDS Biomax Km 17).*  
-  *Tener en la mano:* **Bolsa E3** (`30 g bocadillo` + `80 g papa salada`) + **botella llena** (sigue tramo largo de 7 km).
+- [ ] **3. ENCUENTRO 3 (Km 14,1 — Costado Norte):** **EDS Petrobras La Madrileña** (Puente Piedra) — [Abrir Mapa](https://www.google.com/maps/search/?api=1&query=4.817210,-74.225374)  
+  *Ruta moto:* Recto 4,6 km (~6 min). *(Alternativa: EDS Biomax Km 17).*  
+  *Tener en la mano:* **Bolsa E3** (`30 g bocadillo` + `80 g papa salada`) + **botella llena**.
 
-- [ ] **4. ENCUENTRO 4 / GIRO (Km 22,2 — Costado Sur):** **EDS Distracom San Jorge** (al pie del puente peatonal Tierra Grata) — [Abrir Mapa](https://www.google.com/maps/search/?api=1&query=4.850058,-74.273659)  
-  *Ruta moto:* Recto 7,0 km, subes al **puente elevado del Intercambiador El Rosal–Facatativá** para hacer tu **único retorno hacia Bogotá** y entras a mano derecha a Distracom San Jorge (~11 min). Él cruza arriba por el puente peatonal y baja directo a donde estás.  
+- [ ] **4. ENCUENTRO 4 / ANTES DEL GIRO (Km 20,5 — Costado Norte):** **Explanada Disensa El Cruce** (180 m antes del puente peatonal de Tierra Grata / El Rosal) — [Abrir Mapa](https://www.google.com/maps/search/?api=1&query=4.849707,-74.271877)  
+  *Ruta moto:* Recto al occidente 6,4 km y entras a la explanada amplia de Disensa antes de la rampa del intercambiador (~8 min). *(Alternativa 150 m antes: Fresas con Crema Opa's Km 20,3).* Él recibe apoyo aquí y 180 m adelante sube el puente peatonal para girar.  
   *Tener en la mano:* **Bolsa E4** (`30 g bocadillo` + `100 g papa` + `1/2 banano`) + agua + preguntarle cómo va.
 
-- [ ] **5. ENCUENTRO 5 (Km 25,8 — Costado Sur):** **Parador El Fundador** (frente a Biomax Km 17) — [Abrir Mapa](https://www.google.com/maps/search/?api=1&query=4.833250,-74.249254)  
-  *Ruta moto:* Recto hacia Bogotá 3,5 km (~5 min). *(Si estuviera cerrado, avisarle y seguir a E6).*  
+- [ ] **5. ENCUENTRO 5 (Km 24,1 — Costado Sur):** **Parador El Fundador** (frente a Biomax Km 17) — [Abrir Mapa](https://www.google.com/maps/search/?api=1&query=4.833250,-74.249254)  
+  *Ruta moto:* Sales de Disensa 190 m adelante, subes al **Intercambiador El Rosal–Facatativá (único retorno elevado a Bogotá)** y bajas 3,3 km hasta El Fundador (~7 min).  
   *Tener en la mano:* **Bolsa E5** (`25 g bocadillo` + `80 g papa salada`) + agua.
 
-- [ ] **6. ENCUENTRO 6 (Km 29,6 — Costado Sur):** **EDS Primax Puente Piedra** — [Abrir Mapa](https://www.google.com/maps/search/?api=1&query=4.814742,-74.222831)  
-  *Ruta moto:* Recto hacia Bogotá 3,9 km (~6 min).  
+- [ ] **6. ENCUENTRO 6 (Km 27,7 — Costado Sur):** **EDS Primax Puente Piedra** — [Abrir Mapa](https://www.google.com/maps/search/?api=1&query=4.814742,-74.222831)  
+  *Ruta moto:* Recto hacia Bogotá 3,6 km (~5 min).  
   *Tener en la mano:* **Bolsa E6** (`25 g bocadillo` + `1/2 banano grande`) + **botella llena de 500 ml**.
 
-- [ ] **7. ENCUENTRO 7 (Km 35,2 — Costado Sur):** **Explanada pasando el Peaje Siberia (sentido Bogotá)** — [Abrir Mapa](https://www.google.com/maps/search/?api=1&query=4.779350,-74.184220)  
-  *Ruta moto:* Recto hacia Bogotá 5,6 km; pasas gratis por el carril de motos del Peaje Siberia y esperas en la explanada amplia justo saliendo del peaje (~7 min). *(Alternativa 1,5 km adelante: bahía externa Celta Trade Park).*  
+- [ ] **7. ENCUENTRO 7 (Km 33,6 — Costado Sur):** **Explanada pasando el Peaje Siberia (sentido Bogotá)** — [Abrir Mapa](https://www.google.com/maps/search/?api=1&query=4.779350,-74.184220)  
+  *Ruta moto:* Recto hacia Bogotá 5,9 km; pasas gratis por el carril de motos del Peaje Siberia y esperas en la explanada amplia saliendo del peaje (~8 min). *(Alternativa 1,5 km adelante: bahía externa Celta Trade Park).*  
   *Tener en la mano:* **Bolsa E7** (`30 g bocadillo` + `100 g papa salada`, o gajos de mandarina/banano si prefiere blando) + agua.
 
-- [ ] **8. ENCUENTRO 8 (Km 40,5 — Costado Sur):** **Bahía Zuca Plaza / Hotel GHL** (pasando puente de Siberia) — [Abrir Mapa](https://www.google.com/maps/search/?api=1&query=4.754900,-74.151600)  
-  *Ruta moto:* Recto hacia Bogotá 5,3 km (~7 min). *(Alternativa: EDS Biomax Open Oil justo al bajar puente Siberia).*  
+- [ ] **8. ENCUENTRO 8 (Km 39,2 — Costado Sur):** **EDS Terpel Terminal de Carga / OXXO** (pasando Siberia, antes del Río Bogotá) — [Abrir Mapa](https://www.google.com/maps/search/?api=1&query=4.747681,-74.144279)  
+  *Ruta moto:* Recto hacia Bogotá 5,6 km superando el puente de Siberia y entrando por `Vía Ingreso Terpel` (~8 min). *(Alternativa 1,1 km antes: Bahía Zuca Plaza / Hotel GHL).*  
   *Tener en la mano:* **Bolsa E8** (`25 g bocadillo` + `1/2 banano`, solo lo que le apetezca) + agua.
 
-- [ ] **9. META (Km 42,3 — Costado Sur):** **EDS Terpel Terminal de Carga / OXXO** — [Abrir Mapa](https://www.google.com/maps/search/?api=1&query=4.747681,-74.144279)  
-  *Ruta moto:* Recto hacia Bogotá 1,3 km (~3 min), entrando por `Vía Ingreso Terpel`. Él termina sus últimos metros dentro de esta explanada.  
-  *Al llegar él:* Que camine suave 3–5 min, secarlo, ponerle ropa seca y chaqueta enseguida, agua y comida. Si está muy cansado, mareado o acalambrado, **pedir taxi/app desde el OXXO a casa** y tú llevas la moto sola.
+- [ ] **9. META (Km 42,3 — Costado Sur):** **Puente de Guadua · Entrada Calle 80 Bogotá** (Calle 80 con Cra. 119) — [Abrir Mapa](https://www.google.com/maps/search/?api=1&query=4.727816,-74.126126)  
+  *Ruta moto:* Recto hacia Bogotá 3,0 km cruzando el Río Bogotá hasta bahía segura pasando Puente de Guadua (~6 min).  
+  *Al llegar él:* Que camine suave 3–5 min, secarlo, ponerle ropa seca y chaqueta enseguida, agua y comida. Si está muy cansado, mareado o acalambrado, **pedir taxi/app a casa** y tú llevas la moto sola.
 
 ---
 
