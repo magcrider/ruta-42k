@@ -69,29 +69,29 @@
 ### Hoja de ruta completa (formato vertical cómodo para celular e impresión)
 
 - **0. SALIDA (Km 0,0 · Costado Norte):** **EDS Shell Auto Medellín** (Km 0.5 vía Siberia) — [Mapa](https://www.google.com/maps/search/?api=1&query=4.733913,-74.130749)  
-  *Moto:* Llegan juntos (~30 min). *Acción:* Baño, prender luces, GPS y salir con botella pequeña (250–350 ml). *Confianza:* Alta.
+  *Moto:* Llegan juntos (~30 min). *Acción:* Baño, prender luces y GPS. Ya desayunaste, sales liviano. *Confianza:* Alta.
 - **1. ENCUENTRO 1 (Km 4,0 · Costado Norte):** **EDS Primax Los Pinos** (pasando Glorieta Siberia) — [Mapa](https://www.google.com/maps/search/?api=1&query=4.759513,-74.156018) *(Alt: Distracom Nueva Granada 750 m antes)*  
-  *Moto:* Recto al occidente 4,0 km (~6 min, sin retorno). *Bolsa E1:* 25 g bocadillo + 1/2 banano (50 g) + agua (~31 g CHO). *Confianza:* Alta.
+  *Moto:* Recto al occidente 4,0 km (~6 min, sin retorno). *Entrega:* Sorbos de agua o suero (y medio banano solo si saliste con hambre). *Confianza:* Alta.
 - **2. ENCUENTRO 2 (Km 9,5 · Costado Norte):** **EDS Terpel La Báscula** (pasando Peaje Siberia) — [Mapa](https://www.google.com/maps/search/?api=1&query=4.788801,-74.195195) *(Alt: Rest. San Chorizo Km 10,9)*  
-  *Moto:* Recto 5,5 km por carril gratis de motos en peaje (~7 min). *Bolsa E2:* 120 g papa salada + 1/2 banano (50 g) + agua (~35 g CHO). *Confianza:* Alta.
+  *Moto:* Recto 5,5 km por carril gratis de motos en peaje (~7 min). *Entrega:* **1 bocadillo pequeño (~25 g)** + agua. *Confianza:* Alta.
 - **3. ENCUENTRO 3 (Km 14,1 · Costado Norte):** **EDS Petrobras La Madrileña** (Puente Piedra) — [Mapa](https://www.google.com/maps/search/?api=1&query=4.817210,-74.225374) *(Alt: EDS Biomax Km 17)*  
-  *Moto:* Recto al occidente 4,6 km (~6 min). *Bolsa E3:* 30 g bocadillo + 80 g papa salada + botella llena (~39 g CHO). *Confianza:* Alta.
+  *Moto:* Recto al occidente 4,6 km (~6 min). *Entrega:* **3 o 4 galletas (Saltín / Ducales)** + sorbos de **suero**. *Confianza:* Alta.
 - **4. ENCUENTRO 4 / ANTES DEL GIRO (Km 20,5 · Costado Norte):** **Explanada Disensa El Cruce** (180 m antes del puente peatonal de Tierra Grata / El Rosal) — [Mapa](https://www.google.com/maps/search/?api=1&query=4.849707,-74.271877) *(Alt: Fresas con Crema Opa's 150 m antes, Km 20,3)*  
-  *Moto:* Recto al occidente 6,4 km entrando a la explanada frontal amplia de Disensa antes de la rampa del intercambiador (~8 min). *Bolsa E4:* 30 g bocadillo + 100 g papa + 1/2 banano + agua (~55 g CHO). Luego avanzas 180 m y cruzas el puente peatonal al costado sur. *Confianza:* Alta.
+  *Moto:* Recto al occidente 6,4 km entrando a la explanada frontal amplia de Disensa antes de la rampa del intercambiador (~8 min). *Entrega:* **3 o 4 cubitos de papa cocida con sal (~75 g)** + agua o suero. Luego avanzas 180 m y cruzas el puente peatonal al costado sur. *Confianza:* Alta.
 - **5. ENCUENTRO 5 (Km 24,1 · Costado Sur):** **Parador El Fundador** (frente a Biomax Km 17) — [Mapa](https://www.google.com/maps/search/?api=1&query=4.833250,-74.249254) *(Alt: seguir a E6 si está cerrado)*  
-  *Moto:* Avanza 190 m al **Intercambiador El Rosal–Facatativá (único retorno elevado a Bogotá)** y baja 3,3 km (~7 min). *Bolsa E5:* 25 g bocadillo + 80 g papa salada + agua (~36 g CHO). *Confianza:* Media-Alta.
+  *Moto:* Avanza 190 m al **Intercambiador El Rosal–Facatativá (único retorno elevado a Bogotá)** y baja 3,3 km (~7 min). *Entrega:* **Medio banano** + sorbos de **suero**. *Confianza:* Media-Alta.
 - **6. ENCUENTRO 6 (Km 27,7 · Costado Sur):** **EDS Primax Puente Piedra** — [Mapa](https://www.google.com/maps/search/?api=1&query=4.814742,-74.222831) *(Alt: bahías contiguas)*  
-  *Moto:* Recto hacia Bogotá 3,6 km (~5 min). *Bolsa E6:* 25 g bocadillo + 1/2 banano grande (60 g) + botella llena (~33 g CHO). *Confianza:* Alta.
+  *Moto:* Recto hacia Bogotá 3,6 km (~5 min). *Entrega:* **1 bocadillo pequeño (~25 g)** + agua. *Confianza:* Alta.
 - **7. ENCUENTRO 7 (Km 33,6 · Costado Sur):** **Explanada pasando Peaje Siberia (sentido Bogotá)** — [Mapa](https://www.google.com/maps/search/?api=1&query=4.779350,-74.184220) *(Alt: bahía externa Celta Trade Park 1,5 km adelante)*  
-  *Moto:* Recto hacia Bogotá 5,9 km pasando gratis por carril motos del Peaje Siberia y esperando saliendo del peaje (~8 min). *Bolsa E7:* 30 g bocadillo + 100 g papa salada + agua (~43 g CHO). *Confianza:* Alta.
+  *Moto:* Recto hacia Bogotá 5,9 km pasando gratis por carril motos del Peaje Siberia y esperando saliendo del peaje (~8 min). *Entrega:* **3–4 galletas Saltín** (o la segunda bolsita de papa si prefieres) + **suero**. *Confianza:* Alta.
 - **8. ENCUENTRO 8 (Km 39,2 · Costado Sur):** **EDS Terpel Terminal de Carga / OXXO** (pasando Siberia, antes del Río Bogotá) — [Mapa](https://www.google.com/maps/search/?api=1&query=4.747681,-74.144279) *(Alt: Bahía Zuca Plaza / Hotel GHL Km 38,1)*  
-  *Moto:* Recto hacia Bogotá 5,6 km entrando por `Vía Ingreso Terpel` (~8 min). *Bolsa E8:* 25 g bocadillo + 1/2 banano (según ganas) + agua (~31 g CHO). *Confianza:* Alta.
+  *Moto:* Recto hacia Bogotá 5,6 km entrando por `Vía Ingreso Terpel` (~8 min). *Entrega:* Sorbos de **suero o agua** + **gajos de mandarina** (o medio bocadillo solo si pides energía). *Confianza:* Alta.
 - **9. META (Km 42,3 · Costado Sur):** **Puente de Guadua · Entrada Calle 80 Bogotá** (Calle 80 con Cra. 119) — [Mapa](https://www.google.com/maps/search/?api=1&query=4.727816,-74.126126)  
-  *Moto:* Recto hacia Bogotá 3,0 km cruzando el Río Bogotá hasta bahía segura pasando Puente de Guadua (~6 min). *Acción:* Caminar 3–5 min, secarse, ropa seca + abrigo, agua y comida post-meta. *Confianza:* Alta.
+  *Moto:* Recto hacia Bogotá 3,0 km cruzando el Río Bogotá hasta bahía segura pasando Puente de Guadua (~6 min). *Acción:* Caminar 3–5 min, secarse, ropa seca + abrigo, agua/suero y algo que te provoque. *Confianza:* Alta.
 
 ---
 
-## 5. ALIMENTACIÓN, INVENTARIO Y CADENA DE FRÍO
+## 5. ALIMENTACIÓN LIGERA Y VARIADA (SIN PESADEZ ESTOMACAL)
 
 ### Viernes y sábado (comidas normales más limpias, sin inventos) `[PROPUESTA]`
 - **Elegir arroz blanco**, **elegir pasta normal**, **elegir pan blanco sin semillas**, **elegir papa pelada**, **elegir cereal sencillo sin salvado ni semillas**, **elegir fruta pelada tolerada** y **elegir porciones pequeñas de verdura bien cocida** con tu proteína magra habitual.
@@ -100,32 +100,31 @@
 ### Desayuno del domingo (60 a 75 min antes de correr) `[PROPUESTA]`
 Tu desayuno de siempre, dándole un poco más de espacio al carbohidrato: **2 a 3 tortillas de maíz**, **1 o 2 huevos** con mínima grasa, **porción pequeña de queso**, **tu café habitual** y un vaso pequeño de agua.
 
-### Cómo traducir tu bocadillo, papa y fruta a gramos reales `[CONFIRMADO]`
-*(Objetivo flexible en ruta: **38 a 45 g de carbohidratos por hora**, dentro del rango seguro de 30–60 g/h)*.
-- **Bocadillo veleño (~78 g CHO por 100 g):** Mira el peso por unidad en el paquete que compraste. Normalmente **1 lonja individual comercial pesa 25 g a 30 g** y te da **~20 a 23 g de carbohidratos**. Si compraste bloque grande, córtalo pesando trozos de **25 g y 30 g** en gramera.
-- **Papa cocida pelada con sal (~20 g CHO por 100 g cocidos):** **100 g de papa en cubos** te dan **~20 g de carbohidratos** y reponen sal real y sabor salado.
-- **Banano maduro firme (~22,5 g CHO por 100 g pelados):** **Medio banano mediano (50–60 g)** te da **~11 a 13,5 g de carbohidratos**, entra suave y sin esfuerzo de masticación.
-- **Opción extra sugerida en la bolsa de reserva:** **1 o 2 mandarinas peladas en gajos sin semillas** (solo si ya sabes que te caen bien). No reemplazan las calorías del bocadillo, pero a partir del km 28 refrescan muy bien la boca seca.
+### Estrategia en carrera: un solo bocado ligero por parada `[PROPUESTA]`
+En vez de acumular comida pesada en el estómago o repetir bocadillo en todas las paradas, el esquema rota **un solo elemento pequeño** por encuentro y apoya parte de los electrolitos y energía en **suero oral**:
+- **Suero oral comercial conocido** (ej. Electrolit o Pedialyte de 600 ml): hidrata, repone sodio/potasio sin pesadez y aporta glucosa suave sin masticar.
+- **Galletas sencillas** (Saltín / soda o Ducales): secas, livianas, quitan la saturación de lo dulce y asientan el estómago (`E3` y `E7`).
+- **Bocadillo veleño:** usado únicamente en **2 o 3 toques puntuales** (`E2`, `E6` y medio opcional al final).
+- **Papa cocida con sal:** solo una porción pequeña de 3–4 cubitos (~75 g) llegando a mitad de carrera (`E4`, con una segunda bolsita igual disponible por si la prefieres en `E7`).
+- **Fruta:** medio banano en `E5` (y opcional en `E1`) + gajos de mandarina sin semillas para refrescar la boca en `E8`.
 
-### Inventario total a preparar el sábado (cubre hasta 7 h + reserva amplia) `[PROPUESTA]`
-- **Para las 8 bolsas (`E1` a `E8`):** `190 g` de bocadillo + `480 g` de papa cocida salada + `260 g` de pulpa de banano = **~303 g de carbohidratos** (`930 g` de comida).
-- **Para la bolsa `RESERVA`:** `90 g` de bocadillo (3 trozos de 30 g) + `200 g` de papa cocida (2 bolsas de 100 g) + `1,5 bananos` + `1 mandarina en gajos opcional` = **~145 g de carbohidratos** (`~500 g` de comida).
-- **Compra / preparación total:** **280 g de bocadillo neto**, **680 g de papa ya cocida**, **5 bananos medianos firmes** (se llevan con cáscara y Poly los parte al momento) y **1–2 mandarinas opcionales**. Peso total de toda la comida: **~1,5 kg**.
-- **Regla de frío para la papa (obligatoria):** Cocinarla en cubos con sal el sábado, escurrirla bien, empacarla en sus bolsitas individuales (`E2`, `E3`, `E4`, `E5`, `E7`, `Reserva`) y **meterla a la nevera (≤4 °C) antes de que pasen 2 horas desde que se cocinó**. El domingo va directo de la nevera a la bolsa térmica con **2 bloques/geles de hielo** (separados con servilleta para no congelarla).
-
-### Hidratación y sal `[PROPUESTA]`
-- **A sed y comodidad:** Bebe a sorbos en cada encuentro según sed (y lleva una caramañola/botella blanda pequeña de 250–350 ml en la mano para tramos de 5–7 km). Ni aguantes sed ni te obligues a tragar litros a la fuerza si tienes el estómago lleno.
-- **En la moto:** Salir con **6 botellas listas de 500 ml + 1 botella de 1 L de reserva (4 litros = 4 kg)**. Si hace sol y falta más agua, Poly compra agua sellada en `Shell`, `Terpel`, `Primax` u `OXXO` sin cargar peso muerto desde las 6:00 a. m.
-- **Pastillas de sal:** La papa ya lleva sal. No subas dosis de pastillas de sal por tu cuenta; si llevas las que ya conoces, úsalas únicamente como ya las hayas probado antes.
+### Lista total de supermercado y preparación (ligera y realista) `[PROPUESTA]`
+- **Suero oral conocido:** **2 botellas de 600 ml** (frías de nevera).
+- **Agua:** **4 botellas de 500 ml** (sabiendo que en ruta pasan por OXXO, Shell, Primax y Terpel por si quieren otra botella fría).
+- **Galletas (Saltín / soda o Ducales):** **2 tacos individuales pequeños** (~25–30 g c/u).
+- **Bocadillo veleño:** solo **4 unidades pequeñas individuales** (~25 g c/u: 3 para la ruta y 1 de repuesto = ~100 g total).
+- **Papa cocida con sal:** solo **2 papas pequeñas/medianas** (~150 g cocidos en total, repartidos en **2 bolsitas** de ~75 g).
+- **Fruta:** **2 bananos firmes** y **1 mandarina** pelada en gajos sin semillas.
+- **Frío para las 2 bolsitas de papa:** Meterlas a la nevera (≤4 °C) antes de 2 horas de cocidas y llevarlas el domingo en una bolsa térmica pequeña junto con los 2 sueros fríos y 1–2 geles pequeños de hielo.
 
 ---
 
 ## 6. RITMO, SEGURIDAD Y REGRESO A CASA
 
 ### Ritmo simple por tramos `[PROPUESTA]`
-- **Km 0 a 21 (Ida):** Conversacional y suelto (Zona 2 por sensación). De Puente Piedra a El Rosal pica levemente hacia arriba: baja el ritmo si sientes que aprietas.
-- **Km 22,2 (Giro en Tierra Grata):** Chequeo rápido de piernas, pies y estómago. Prohibido acelerar por verte entero a la mitad.
-- **Km 22,2 a 32:** Paciencia; zancada corta aprovechando la bajada muy leve sin golpear cuádriceps.
+- **Km 0 a 20,5 (Ida):** Conversacional y suelto (Zona 2 por sensación). De Puente Piedra a El Rosal pica levemente hacia arriba: baja el ritmo si sientes que aprietas.
+- **Km 20,6 (Giro en puente peatonal de El Rosal):** Chequeo rápido de piernas, pies y estómago. Prohibido acelerar por verte entero a la mitad.
+- **Km 20,6 a 32:** Paciencia; zancada corta aprovechando la bajada muy leve sin golpear cuádriceps.
 - **Km 32 a 42,3:** Sostener paso tranquilo o alternar trote y caminata (ej. 4 min trote / 1 min caminata). El objetivo es llegar íntegro al `42,3`.
 
 ### Calambres, señales de corte y emergencias `[CONFIRMADO]`
@@ -137,32 +136,29 @@ Tu desayuno de siempre, dándole un poco más de espacio al carbohidrato: **2 a 
   - Policía de Carreteras: **`#767`**
   - Urgencias 24 h cercanas: **Centro de Salud El Rosal** (Cra. 7 # 10-11), **Hospital Santa Matilde** (Madrid), **Hospital Nuestra Señora de las Mercedes** (Funza, Calle 11 # 9-99) y **Hospital de Engativá** (Bogotá Calle 80).
 
-### Regreso desde el OXXO / Terpel Terminal de Carga (Km 42,3) `[PROPUESTA]`
+### Regreso al terminar (Km 42,3) `[PROPUESTA]`
 - Apenas pite el reloj: camina suave 3–5 minutos, sécate con toalla y ponte camiseta seca, saco/chaqueta y tenis cómodos de inmediato (en la Sabana te enfrías en minutos).
-- **No manejes tú la moto** si estás agotado, mareado o con piernas acalambradas, **ni te subas de parrillero** si no estás 100 % firme y despierto. Como terminas en `EDS Terpel Terminal de Carga / OXXO` (a 2 km del Puente de Guadua y sin peaje), ahí mismo pides **taxi o carro por app** hasta tu casa y Poly lleva la moto tranquila sin peso atrás.
+- **No manejes tú la moto** si estás agotado, mareado o con piernas acalambradas, **ni te subas de parrillero** si no estás 100 % firme y despierto: pide **taxi o carro por app** hasta tu casa y que Poly lleve la moto tranquila sin peso atrás.
 
 ---
 
 ## 7. CHECKLIST RÁPIDO DEL SÁBADO 26
 
-### Ruta y coordinación
-- [ ] Pines guardados en Google Maps de ambos celulares (`Salida Shell`, `E1` a `E8`, `Meta Terpel/OXXO`) y mapa offline descargado.
-- [ ] Revisado en moto (viernes o sábado) el punto de espera de `E7` (Celta / Peaje regreso) y paso por Glorieta Siberia.
+### Ruta y celulares
+- [ ] Enlace de la app móvil guardado en la pantalla de inicio del celular de Poly y mapa offline descargado en Google Maps.
 - [ ] Mirado el pronóstico del domingo (frío, niebla, lluvia) y verificadas apps de taxi/transporte para el regreso.
 - [ ] Guardados en ambos celulares los números `123`, `#508`, `310 261 3190` y `318 557 7768`.
 
-### Comida
+### Supermercado y comida ligera
 - [ ] Ingredientes del desayuno del domingo listos (huevos, tortillas de maíz, queso, café).
-- [ ] Bocadillo revisado en peso por unidad y cortado/alistado (`280 g` totales con reserva, fácil de abrir sin tijeras).
-- [ ] Papa pelada, en cubos con sal, cocida, escurrida (`680 g` cocidos), embolsada por encuentro y **refrigerada antes de 2 horas**.
-- [ ] `5 bananos` firmes + cuchillo pequeño con funda para Poly + `1–2 mandarinas` opcionales sin semillas.
-- [ ] 8 bolsas marcadas en grande (`E1` a `E8`) + 1 bolsa `RESERVA`.
-- [ ] Desayuno/snacks y bebida caliente en termo para Poly + comida post-carrera para ti + 3 bolsas para basura y ropa húmeda.
+- [ ] Compradas `2 botellas de suero oral` conocido (600 ml) + alistadas `4 botellas de agua` de 500 ml.
+- [ ] Comprados `2 tacos pequeños de galletas` (Saltín/Ducales), `2 bananos` firmes y `1 mandarina` sin semillas.
+- [ ] Separados solo `4 bocadillos individuales pequeños` (~25 g c/u: 3 para ruta y 1 extra), fáciles de abrir.
+- [ ] Cocidas solo `2 papas pequeñas` en cubos con sal (~150 g total), repartidas en `2 bolsitas` y **refrigeradas antes de 2 horas**.
+- [ ] Desayuno/snack y bebida caliente en termo para Poly + algo post-carrera para ti + bolsas pequeñas para basura y ropa húmeda.
 
-### Líquidos y frío
-- [ ] 6 botellas/caramañolas de 500 ml llenas + 1 botella de 1–1,5 L de reserva (y bebida habitual solo si ya la usas).
-- [ ] Bolsa térmica limpia, 2 bloques/geles de frío congelados desde el viernes/sábado y bolsas con cierre hermético sin fugas.
-- [ ] Carga probada en la moto (~8 kg totales bien centrados y firmes en baúl o parrilla).
+### Frío en la moto
+- [ ] Sueros enfriándose en nevera y `1–2 geles pequeños de frío` en el congelador para llevar frescas las 2 bolsitas de papa y el suero en bolsa térmica compacta.
 
 ### Tu ropa y equipo
 - [ ] Tenis, medias, licra/pantaloneta y camiseta ya probados en tiradas largas + gorra.

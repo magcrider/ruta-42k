@@ -7,18 +7,17 @@
 - [ ] Apps de taxi / movilidad activas en el celular por si regresas en carro desde el OXXO al terminar.
 - [ ] Guardados en contactos: `123` y Concesión Sabana (`#508`, `310 261 3190`, `318 557 7768`).
 
-## 2. Comida
+## 2. Supermercado y comida ligera (sin exceso de peso)
 - [ ] Desayuno del domingo listo (huevos, tortillas de maíz, queso, café).
-- [ ] **Bocadillo revisado:** mirar gramos por unidad en el paquete y alistar las porciones de `25 g` y `30 g` (`280 g` en total con reserva), fáciles de abrir en 2 segundos.
-- [ ] **Papa cocida y fría:** pelar, cortar en cubos de bocado, cocinar con sal normal, escurrir (`680 g` ya cocidos), empacar en bolsitas herméticas y **meter a la nevera (≤4 °C) antes de 2 horas de cocida**.
-- [ ] **Fruta:** `5 bananos` maduros firmes + cuchillito con funda para Poly (+ `1–2 mandarinas` sin semillas opcionales para la reserva).
-- [ ] **Armar las 9 bolsas marcadas en grande:** `E1`, `E2`, `E3`, `E4`, `E5`, `E6`, `E7`, `E8` y `RESERVA`.
-- [ ] Comida y termo caliente para Poly + comida que te guste para después de la meta + 3 bolsas para basura y ropa sudada.
+- [ ] **Suero y agua:** comprar `2 botellas de suero oral` de sabor conocido (ej. Electrolit o Pedialyte de 600 ml) + alistar `4 botellas de agua` de 500 ml.
+- [ ] **Galletas y fruta:** comprar `2 tacos pequeños de galletas sencillas` (Saltín / soda o Ducales), `2 bananos` firmes y `1 mandarina` sin semillas (pelada en gajos).
+- [ ] **Bocadillo justo:** separar solo `4 bocadillos individuales pequeños` (~25 g c/u: 3 para la ruta y 1 de repuesto), fáciles de abrir.
+- [ ] **Papa en cantidad razonable:** cocinar solo `2 papas pequeñas/medianas` peladas en cubos con sal (~150 g total), repartir en `2 bolsitas` herméticas y **meter a la nevera (≤4 °C) antes de 2 horas de cocidas**.
+- [ ] Comida y termo caliente para Poly + algo que te provoque para después de la meta + bolsas pequeñas para basura y ropa sudada.
 
-## 3. Líquidos y frío
-- [ ] 6 botellas/caramañolas de 500 ml limpias y llenas + 1 botella de 1 a 1,5 L de reserva.
-- [ ] 2 geles o bloques de frío metidos al congelador desde el viernes o sábado temprano.
-- [ ] Bolsa térmica limpia y probada dentro del baúl o parrilla de la moto (~8 kg firmes y centrados).
+## 3. Frío y líquidos en la moto
+- [ ] Dejar los 2 sueros enfriando en la nevera y congelar `1 o 2 geles pequeños de frío` desde la víspera para llevar frescas las 2 bolsitas de papa y el suero.
+- [ ] Bolsa térmica pequeña/compacta probada dentro del baúl o parrilla de la moto (carga total mucho más liviana y cómoda).
 
 ## 4. Tu equipo para correr
 - [ ] Tenis, medias, pantaloneta/licra, camiseta y gorra **ya probados** en tiradas largas (nada nuevo).
