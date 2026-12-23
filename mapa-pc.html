@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapa Interactivo Maratón 42,3 km — Calle 80 a El Rosal</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --fg: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --sec: #334155;
+      --sec-fg: #e2e8f0;
+      --ida: #38bdf8;
+      --reg: #34d399;
+      --warn: #fbbf24;
+    }
+    body.light {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --fg: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-fg: #ffffff;
+      --sec: #e2e8f0;
+      --sec-fg: #1e293b;
+      --ida: #0284c7;
+      --reg: #059669;
+      --warn: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.45;
+    }
+    .container { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    h1 { font-size: 18px; margin: 0; }
+    h2 { font-size: 16px; margin: 6px 0 2px; }
+    .sub { font-size: 12.5px; color: var(--muted); margin: 2px 0 0; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    button, .btn-link {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--sec);
+      color: var(--sec-fg);
+    }
+    button.active, .btn-primary { background: var(--primary); color: var(--primary-fg); }
+    button:disabled { opacity: 0.4; cursor: default; }
+    .btn-gmaps { background: #059669; color: #ffffff; }
+    .main-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 14px; }
+    @media (max-width: 860px) { .main-grid { grid-template-columns: 1fr; } }
+    .row-between { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .divider { border-top: 1px solid var(--border); margin: 10px 0; padding-top: 10px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); }
+    .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; vertical-align: middle; margin-right: 5px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; background: var(--sec); color: var(--sec-fg); }
+    .badge.warn { background: var(--warn); color: #000; }
+    .field { margin-bottom: 8px; font-size: 13px; }
+    .field strong { display: block; font-size: 12.5px; }
+    .field span { color: var(--muted); }
+    .quick-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    @media (max-width: 760px) { .quick-grid { grid-template-columns: repeat(2, 1fr); } }
+    .q-item {
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      display: block;
+      width: 100%;
+    }
+    .q-item.sel { border-color: var(--primary); background: var(--sec); }
+    .q-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; }
+    .q-name { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    svg { width: 100%; height: auto; display: block; user-select: none; }
+    .node-g { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card header">
+      <div>
+        <h1>Mapa Interactivo — Maratón 42,3 km (Domingo 27 dic 2026)</h1>
+        <p class="sub">EDS Shell Auto Medellín (Calle 80) → Tierra Grata (El Rosal) → EDS Terpel Terminal de Carga / OXXO</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn-link btn-gmaps" href="https://www.google.com/maps/dir/4.733913,-74.130749/4.759513,-74.156018/4.788801,-74.195195/4.817210,-74.225374/4.850058,-74.273659/4.833250,-74.249254/4.814742,-74.222831/4.769210,-74.177200/4.754900,-74.151600/4.747681,-74.144279" target="_blank" rel="noopener noreferrer">
+          Abrir ruta de 10 paradas en Google Maps ↗
+        </a>
+        <button id="themeBtn" onclick="toggleTheme()">Modo claro/oscuro</button>
+      </div>
+    </div>
+
+    <div class="card row-between" style="padding: 10px 16px;">
+      <span style="font-size: 12.5px; color: var(--muted);">Filtrar vista del corredor:</span>
+      <div class="btn-row">
+        <button class="filter-btn active" data-filter="all">Ruta completa</button>
+        <button class="filter-btn" data-filter="ida">Solo Ida (Costado Norte)</button>
+        <button class="filter-btn" data-filter="regreso">Solo Regreso (Costado Sur)</button>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <div class="card">
+        <div class="row-between" style="font-size: 12.5px; margin-bottom: 8px;">
+          <strong>Mapa a escala real (coordenadas verificadas)</strong>
+          <span style="color: var(--muted);">Haz clic en cualquier número (0–9)</span>
+        </div>
+        <svg id="routeMap" viewBox="0 0 620 430"></svg>
+        <div class="divider legend">
+          <span><i class="dot" style="background: var(--ida)"></i>Ida: Costado Norte (Km 0 a 22,0)</span>
+          <span><i class="dot" style="background: var(--reg)"></i>Regreso: Costado Sur (Km 22,2 a 42,3)</span>
+          <span><i class="dot" style="background: var(--warn)"></i>Validar sábado en moto (E7)</span>
+        </div>
+      </div>
+
+      <div class="card" id="detailCard" style="display:flex; flex-direction:column; justify-content:space-between;"></div>
+    </div>
+
+    <div class="card">
+      <div class="row-between" style="font-size: 12.5px; margin-bottom: 6px;">
+        <strong>Perfil de altitud sincronizado (2.544 a 2.622 m s. n. m. | ~+106 m / -106 m)</strong>
+        <span style="color: var(--muted);">Toca un punto para ver qué entrega Poly allí</span>
+      </div>
+      <svg id="elevChart" viewBox="0 0 720 165"></svg>
+    </div>
+
+    <div class="card">
+      <div style="font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 8px;">Los 10 puntos de la mañana (Salida + 8 Encuentros + Meta)</div>
+      <div class="quick-grid" id="quickGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    const points = [
+      {
+        id: 0, code: "Salida", short: "Salida", name: "EDS Shell Auto Medellín",
+        km: 0.0, alt: 2562, side: "Costado Norte (Km 0.5 vía Siberia)",
+        lat: 4.733913, lon: -74.130749,
+        polyRoute: "Llegan juntos desde casa en una sola moto (~30 min).",
+        food: "Baños amplios 24 h, café/agua si hace falta. Sales con botella pequeña (250–350 ml).",
+        cho: "Desayuno previo",
+        altSpot: "EDS Petrobras (90 m antes) o EDS Terpel (280 m adelante).",
+        confidence: "Alta — Confirmado"
+      },
+      {
+        id: 1, code: "E1", short: "Encuentro 1", name: "EDS Primax Los Pinos",
+        km: 4.3, alt: 2548, side: "Costado Norte (pasando Glorieta Siberia)",
+        lat: 4.759513, lon: -74.156018,
+        polyRoute: "Recto al occidente 4,3 km (~7 min en moto, sin retornos).",
+        food: "Bolsa E1: 25 g bocadillo + 1/2 banano (50 g) + agua.",
+        cho: "~31 g CHO",
+        altSpot: "EDS Distracom Nueva Granada (750 m antes de Glorieta Siberia).",
+        confidence: "Alta — Revisar paso peatonal previo por Glorieta Siberia"
+      },
+      {
+        id: 2, code: "E2", short: "Encuentro 2", name: "EDS Terpel La Báscula",
+        km: 10.1, alt: 2556, side: "Costado Norte (pasando Peaje Siberia)",
+        lat: 4.788801, lon: -74.195195,
+        polyRoute: "Recto 5,8 km pasando gratis por carril motos del Peaje Siberia (~8 min).",
+        food: "Bolsa E2: 120 g papa cocida salada + 1/2 banano (50 g) + agua.",
+        cho: "~35 g CHO",
+        altSpot: "Bahía Restaurante San Chorizo en La Punta (Km 11,6).",
+        confidence: "Alta — Confirmado"
+      },
+      {
+        id: 3, code: "E3", short: "Encuentro 3", name: "EDS Petrobras La Madrileña",
+        km: 15.1, alt: 2577, side: "Costado Norte (Puente Piedra)",
+        lat: 4.817210, lon: -74.225374,
+        polyRoute: "Recto al occidente 5,0 km (~7 min, sin retornos).",
+        food: "Bolsa E3: 30 g bocadillo + 80 g papa salada + botella llena (sigue tramo de 7 km).",
+        cho: "~39 g CHO",
+        altSpot: "EDS Biomax Km 17 / Hotel Oasis (3,2 km más adelante).",
+        confidence: "Alta — Confirmado"
+      },
+      {
+        id: 4, code: "E4", short: "Giro (E4)", name: "Puente Peatonal Tierra Grata / EDS Distracom San Jorge",
+        km: 22.2, alt: 2622, side: "Cruzas puente peatonal al Costado Sur",
+        lat: 4.850058, lon: -74.273659,
+        polyRoute: "Recto 7,0 km + ÚNICO retorno legal elevado en Intercambiador El Rosal–Facatativá (~11 min).",
+        food: "Bolsa E4: 30 g bocadillo + 100 g papa salada + 1/2 banano + agua + chequear estado.",
+        cho: "~55 g CHO",
+        altSpot: "Parador Tierra Grata (costado norte, antes de subir puente peatonal).",
+        confidence: "Alta — Puente con rampas y estación confirmados"
+      },
+      {
+        id: 5, code: "E5", short: "Encuentro 5", name: "Parador El Fundador",
+        km: 25.8, alt: 2596, side: "Costado Sur (frente a Biomax Km 17)",
+        lat: 4.833250, lon: -74.249254,
+        polyRoute: "Recto hacia Bogotá 3,5 km (~5 min, sin retornos).",
+        food: "Bolsa E5: 25 g bocadillo + 80 g papa salada + agua.",
+        cho: "~36 g CHO",
+        altSpot: "Si tuviera cadena temprano, avisar y seguir a E6 (Primax Puente Piedra).",
+        confidence: "Media-Alta — Mirar apertura matutina el sábado"
+      },
+      {
+        id: 6, code: "E6", short: "Encuentro 6", name: "EDS Primax Puente Piedra",
+        km: 29.6, alt: 2577, side: "Costado Sur (nodo Puente Piedra)",
+        lat: 4.814742, lon: -74.222831,
+        polyRoute: "Recto hacia Bogotá 3,9 km (~6 min, sin retornos).",
+        food: "Bolsa E6: 25 g bocadillo + 1/2 banano grande (60 g) + botella llena 500 ml.",
+        cho: "~33 g CHO",
+        altSpot: "Bahías comerciales contiguas en Puente Piedra.",
+        confidence: "Alta — Confirmado"
+      },
+      {
+        id: 7, code: "E7", short: "Encuentro 7", name: "Bahía externa Celta Trade Park",
+        km: 36.7, alt: 2553, side: "Costado Sur (Km 7 Autopista Medellín)",
+        lat: 4.769210, lon: -74.177200, warn: true,
+        polyRoute: "Recto hacia Bogotá 7,1 km pasando gratis por carril motos del Peaje Siberia (~9 min).",
+        food: "Bolsa E7: 30 g bocadillo + 100 g papa salada (o mandarina/banano de reserva) + agua.",
+        cho: "~43 g CHO",
+        altSpot: "Explanada post-Peaje Siberia (Km 35,2) o llevar ración en bolsillo desde E6 hasta E8.",
+        confidence: "Media-Baja — Validar presencialmente en moto el sábado"
+      },
+      {
+        id: 8, code: "E8", short: "Encuentro 8", name: "Bahía Zuca Plaza / Hotel GHL",
+        km: 40.5, alt: 2549, side: "Costado Sur (pasando Glorieta Siberia)",
+        lat: 4.754900, lon: -74.151600,
+        polyRoute: "Recto hacia Bogotá 3,7 km (~6 min, sin retornos).",
+        food: "Bolsa E8: 25 g bocadillo + 1/2 banano (según ganas faltando <2 km) + agua.",
+        cho: "~31 g CHO",
+        altSpot: "EDS Biomax Open Oil Siberia (justo al bajar puente Siberia).",
+        confidence: "Alta — Confirmado"
+      },
+      {
+        id: 9, code: "Meta", short: "Meta 42,3 km", name: "EDS Terpel Terminal de Carga / OXXO",
+        km: 42.3, alt: 2555, side: "Costado Sur (2 km antes de Puente de Guadua)",
+        lat: 4.747681, lon: -74.144279,
+        polyRoute: "Recto hacia Bogotá 1,3 km (~3 min), entrando por Vía Ingreso Terpel.",
+        food: "Caminar 3–5 min, secarse, ropa seca + abrigo, agua y comida. Opción taxi/app desde OXXO a casa.",
+        cho: "Recuperación",
+        altSpot: "Explanada amplia frente a tienda OXXO Terminal Terrestre de Carga.",
+        confidence: "Alta — Evita cruzar a pie el Río Bogotá"
+      }
+    ];
+
+    const landmarks = [
+      { label: "Puente de Guadua (Bogotá)", lat: 4.727816, lon: -74.126126 },
+      { label: "Glorieta Siberia", lat: 4.7575, lon: -74.1545 },
+      { label: "Peaje Siberia (Motos $0)", lat: 4.78046, lon: -74.18497 }
+    ];
+
+    let selectedId = 0;
+    let currentFilter = "all";
+
+    function cv(name) { return getComputedStyle(document.body).getPropertyValue(name).trim(); }
+
+    const minLat = 4.722, maxLat = 4.858, minLon = -74.284, maxLon = -74.118;
+    const cosLat = Math.cos(4.79 * Math.PI / 180);
+
+    function project(lat, lon, side) {
+      const padX = 48, padY = 38, W = 620 - padX * 2, H = 430 - padY * 2;
+      let x = padX + (((lon - minLon) * cosLat) / ((maxLon - minLon) * cosLat)) * W;
+      let y = padY + (1 - (lat - minLat) / (maxLat - minLat)) * H;
+      if (side === "norte") { x += 7; y -= 7; }
+      if (side === "sur") { x -= 7; y += 7; }
+      return { x, y };
+    }
+
+    function renderMap() {
+      const svg = document.getElementById("routeMap");
+      const cIda = cv("--ida"), cReg = cv("--reg"), cWarn = cv("--warn");
+      const cMuted = cv("--muted"), cBorder = cv("--border"), cFg = cv("--fg"), cCard = cv("--card");
+
+      const idaPath = points.filter(p => p.id <= 4).map((p, i) => {
+        const pos = project(p.lat, p.lon, "norte");
+        return `${i === 0 ? "M" : "L"} ${pos.x.toFixed(1)} ${pos.y.toFixed(1)}`;
+      }).join(" ");
+
+      const regPath = points.filter(p => p.id >= 4).map((p, i) => {
+        const pos = project(p.lat, p.lon, "sur");
+        return `${i === 0 ? "M" : "L"} ${pos.x.toFixed(1)} ${pos.y.toFixed(1)}`;
+      }).join(" ");
+
+      let html = `
+        <g opacity="0.3" stroke="${cBorder}" stroke-dasharray="3 4">
+          <line x1="40" y1="110" x2="580" y2="110" />
+          <line x1="40" y1="215" x2="580" y2="215" />
+          <line x1="40" y1="320" x2="580" y2="320" />
+        </g>
+        <g transform="translate(565, 42)">
+          <circle r="16" fill="${cCard}" stroke="${cBorder}" />
+          <text x="0" y="4" text-anchor="middle" font-size="12" font-weight="bold" fill="${cFg}">N ↑</text>
+        </g>
+        <text x="46" y="32" font-size="12" fill="${cMuted}">↖ Hacia El Rosal (Occidente / Norte)</text>
+        <text x="395" y="412" font-size="12" fill="${cMuted}">Hacia Bogotá (Calle 80) ↘</text>
+      `;
+
+      landmarks.forEach(lm => {
+        const pos = project(lm.lat, lm.lon, "");
+        html += `<g opacity="0.8"><rect x="${pos.x - 3}" y="${pos.y - 3}" width="6" height="6" fill="${cMuted}" transform="rotate(45 ${pos.x} ${pos.y})" /><text x="${pos.x + 9}" y="${pos.y + 4}" font-size="12" fill="${cMuted}">${lm.label}</text></g>`;
+      });
+
+      if (currentFilter === "all" || currentFilter === "ida") {
+        html += `<path d="${idaPath}" fill="none" stroke="${cIda}" stroke-width="4" stroke-linecap="round" />`;
+      }
+      if (currentFilter === "all" || currentFilter === "regreso") {
+        html += `<path d="${regPath}" fill="none" stroke="${cReg}" stroke-width="4" stroke-dasharray="7 4" stroke-linecap="round" />`;
+      }
+
+      const e4N = project(points[4].lat, points[4].lon, "norte");
+      const e4S = project(points[4].lat, points[4].lon, "sur");
+      html += `<line x1="${e4N.x}" y1="${e4N.y}" x2="${e4S.x}" y2="${e4S.y}" stroke="${cFg}" stroke-width="2.5" />`;
+
+      points.forEach(p => {
+        const isIda = p.id < 4;
+        const vis = currentFilter === "all" || (currentFilter === "ida" && p.id <= 4) || (currentFilter === "regreso" && p.id >= 4);
+        const pos = project(p.lat, p.lon, isIda ? "norte" : "sur");
+        const isSel = p.id === selectedId;
+        const fill = p.warn ? cWarn : (isIda ? cIda : cReg);
+        const lblX = isIda ? pos.x + 14 : pos.x - 14;
+        const lblY = isIda ? pos.y - 6 : pos.y + 15;
+        const anchor = isIda ? "start" : "end";
+
+        html += `
+          <g class="node-g" opacity="${vis ? '1' : '0.22'}" onclick="selectPoint(${p.id})">
+            ${isSel ? `<circle cx="${pos.x}" cy="${pos.y}" r="18" fill="none" stroke="${cFg}" stroke-width="2" />` : ""}
+            <circle cx="${pos.x}" cy="${pos.y}" r="${isSel ? 13 : 10}" fill="${fill}" stroke="${cCard}" stroke-width="2" />
+            <text x="${pos.x}" y="${pos.y + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${p.id}</text>
+            <text x="${lblX}" y="${lblY}" text-anchor="${anchor}" font-size="12" font-weight="${isSel ? '700' : '500'}" fill="${cFg}">${p.code} (${p.km}k)</text>
+          </g>
+        `;
+      });
+      svg.innerHTML = html;
+    }
+
+    function renderElevation() {
+      const svg = document.getElementById("elevChart");
+      const cIda = cv("--ida"), cReg = cv("--reg"), cWarn = cv("--warn");
+      const cMuted = cv("--muted"), cBorder = cv("--border"), cFg = cv("--fg"), cCard = cv("--card");
+      const padL = 52, padR = 24, padT = 22, padB = 30, W = 720 - padL - padR, H = 165 - padT - padB;
+      const xOf = km => padL + (km / 42.3) * W;
+      const yOf = alt => padT + (1 - (alt - 2535) / 100) * H;
+
+      const pathD = points.map((p, i) => `${i === 0 ? "M" : "L"} ${xOf(p.km).toFixed(1)} ${yOf(p.alt).toFixed(1)}`).join(" ");
+      const areaD = `${pathD} L ${xOf(42.3).toFixed(1)} ${padT + H} L ${xOf(0).toFixed(1)} ${padT + H} Z`;
+
+      let html = `
+        <line x1="${padL}" y1="${yOf(2550)}" x2="${padL + W}" y2="${yOf(2550)}" stroke="${cBorder}" stroke-dasharray="3 3" opacity="0.5" />
+        <line x1="${padL}" y1="${yOf(2600)}" x2="${padL + W}" y2="${yOf(2600)}" stroke="${cBorder}" stroke-dasharray="3 3" opacity="0.5" />
+        <text x="${padL - 6}" y="${yOf(2550) + 4}" text-anchor="end" font-size="12" fill="${cMuted}">2550m</text>
+        <text x="${padL - 6}" y="${yOf(2600) + 4}" text-anchor="end" font-size="12" fill="${cMuted}">2600m</text>
+        <path d="${areaD}" fill="${cIda}" opacity="0.14" />
+        <path d="${pathD}" fill="none" stroke="${cIda}" stroke-width="2.5" />
+      `;
+      points.forEach(p => {
+        const cx = xOf(p.km), cy = yOf(p.alt), isSel = p.id === selectedId;
+        const fill = p.warn ? cWarn : (p.id < 4 ? cIda : cReg);
+        html += `<g class="node-g" onclick="selectPoint(${p.id})"><line x1="${cx}" y1="${cy}" x2="${cx}" y2="${padT + H}" stroke="${cBorder}" stroke-dasharray="2 2" opacity="0.45" /><circle cx="${cx}" cy="${cy}" r="${isSel ? 8 : 5.5}" fill="${fill}" stroke="${cCard}" stroke-width="1.5" /><text x="${cx}" y="${padT + H + 18}" text-anchor="middle" font-size="12" font-weight="${isSel ? '700' : '400'}" fill="${isSel ? cFg : cMuted}">${p.id === 0 ? '0' : p.code}</text></g>`;
+      });
+      svg.innerHTML = html;
+    }
+
+    function renderDetail() {
+      const p = points[selectedId];
+      const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}`;
+      document.getElementById("detailCard").innerHTML = `
+        <div>
+          <span class="badge ${p.warn ? 'warn' : ''}">#${p.id} · ${p.short} · Km ${p.km}</span>
+          <h2>${p.name}</h2>
+          <p class="sub">${p.side} · Altitud ~${p.alt} m</p>
+          <div class="divider">
+            <div class="field"><strong>Ruta en moto de Poly:</strong><span>${p.polyRoute}</span></div>
+            <div class="field"><strong>Comida y líquido (${p.cho}):</strong><span>${p.food}</span></div>
+            <div class="field"><strong>Alternativa cercana:</strong><span>${p.altSpot}</span></div>
+            <div class="field" style="margin-bottom:0"><strong>Nivel de confianza:</strong><span>${p.confidence}</span></div>
+          </div>
+        </div>
+        <div class="divider row-between" style="margin-bottom:0">
+          <div class="btn-row">
+            <button onclick="selectPoint(${Math.max(0, p.id - 1)})" ${p.id === 0 ? "disabled" : ""}>← Anterior</button>
+            <button onclick="selectPoint(${Math.min(9, p.id + 1)})" ${p.id === 9 ? "disabled" : ""}>Siguiente →</button>
+          </div>
+          <a class="btn-link btn-primary" href="${gmapsUrl}" target="_blank" rel="noopener noreferrer">Pin Google Maps ↗</a>
+        </div>
+      `;
+    }
+
+    function renderQuickGrid() {
+      document.getElementById("quickGrid").innerHTML = points.map(p => `
+        <button class="q-item ${p.id === selectedId ? 'sel' : ''}" onclick="selectPoint(${p.id})">
+          <div class="q-top"><span>#${p.id} ${p.code}</span><span style="color:var(--muted)">${p.km}k</span></div>
+          <div class="q-name">${p.name}</div>
+        </button>
+      `).join("");
+    }
+
+    function selectPoint(id) { selectedId = id; renderAll(); }
+    function toggleTheme() { document.body.classList.toggle("light"); renderAll(); }
+    function renderAll() { renderMap(); renderElevation(); renderDetail(); renderQuickGrid(); }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === currentFilter));
+        renderMap();
+      });
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
