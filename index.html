@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#09090b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Plan de Carrera — Poly</title>
+  <title>Apoyo en Ruta — Poly</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -40,15 +40,15 @@
       color: var(--fg);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-size: 14.5px;
-      line-height: 1.48;
+      line-height: 1.46;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     }
-    body { padding-bottom: 76px; }
+    body { padding-bottom: 74px; }
     .tnum { font-variant-numeric: tabular-nums; }
 
-    /* Barra superior sticky: únicamente progreso + SOS */
+    /* Barra superior sticky contextual */
     .topbar {
       position: sticky;
       top: 0;
@@ -64,7 +64,9 @@
       margin: 0 auto;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 14px;
+      min-height: 36px;
     }
     .prog-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
     .prog-meta {
@@ -90,18 +92,24 @@
       border-radius: 999px;
       transition: width 0.25s ease;
     }
+    .top-plain-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--fg);
+      letter-spacing: -0.01em;
+    }
     .sos-trigger {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      height: 38px;
-      padding: 0 13px;
+      height: 36px;
+      padding: 0 12px;
       border-radius: 9px;
       border: 1px solid #ef4444;
       background: var(--sos-bg);
       color: #fecaca;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       letter-spacing: 0.02em;
       cursor: pointer;
@@ -124,7 +132,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
+      padding: 13px 14px;
     }
 
     /* Tarjeta colapsada cuando el corredor ya pasó */
@@ -143,16 +151,9 @@
     .collapsed-left {
       min-width: 0;
       display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .collapsed-meta {
-      display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
+      gap: 8px;
+      flex: 1;
     }
     .collapsed-title {
       font-size: 13.5px;
@@ -175,7 +176,7 @@
       border: 1px solid #1e3a5f;
       border-left: 3.5px solid var(--ida);
       border-radius: 10px;
-      padding: 11px 12px;
+      padding: 10px 12px;
       margin: 2px 0;
     }
     .km20-head {
@@ -199,8 +200,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 7px;
       border: 1px solid rgba(125, 211, 252, 0.25);
       background: rgba(15, 23, 42, 0.6);
@@ -215,24 +216,22 @@
       margin: 0;
     }
 
-    /* Etiquetas de color con alto contraste */
-    .stop-top {
+    /* Encabezado de tarjeta SIN espacio vacío a la derecha */
+    .stop-bar {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
     }
-    .tag-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .badge {
       display: inline-flex;
       align-items: center;
-      padding: 3px 8px;
-      border-radius: 6px;
+      padding: 4px 9px;
+      border-radius: 7px;
       font-size: 12px;
       font-weight: 700;
-      background: #27272f;
-      color: #ffffff;
-      border: 1px solid #3f3f4a;
+      border: 1px solid transparent;
     }
     .badge-ida {
       background: var(--ida-bg);
@@ -245,17 +244,30 @@
       border-color: #059669;
     }
 
-    .stop-name { font-size: 16px; font-weight: 700; margin: 7px 0 2px; letter-spacing: -0.01em; color: var(--fg); }
-    .stop-side { font-size: 13px; color: var(--muted); }
+    /* Título y referencia a ancho completo (100%) */
+    .stop-name {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 2px 0;
+      letter-spacing: -0.01em;
+      color: var(--fg);
+      width: 100%;
+    }
+    .stop-side {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+      width: 100%;
+    }
 
     /* Botón de validar paso */
     .pass-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      height: 38px;
-      padding: 0 12px;
-      border-radius: 9px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 8px;
       background: var(--card-2);
       border: 1px solid #3f3f4a;
       color: var(--fg);
@@ -273,8 +285,8 @@
     }
 
     .bag-box {
-      margin: 11px 0;
-      padding: 11px 12px;
+      margin: 10px 0;
+      padding: 10px 12px;
       border-radius: 9px;
       background: var(--card-2);
       border: 1px solid var(--border);
@@ -284,17 +296,17 @@
       border-left-color: var(--reg);
     }
     .bag-label {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--muted);
     }
     .bag-val {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--fg);
-      margin-top: 3px;
+      margin-top: 2px;
     }
     .moto-line {
       display: flex;
@@ -302,19 +314,19 @@
       gap: 8px;
       font-size: 13.5px;
       color: var(--body);
-      margin-bottom: 11px;
+      margin-bottom: 10px;
     }
     .moto-line svg { flex-shrink: 0; margin-top: 3px; color: var(--ida); }
 
-    /* Botones con alto contraste */
+    /* Botones */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       width: 100%;
-      min-height: 42px;
-      padding: 9px 14px;
+      min-height: 41px;
+      padding: 8px 14px;
       border-radius: 9px;
       font-family: inherit;
       font-size: 13.5px;
@@ -343,8 +355,8 @@
     }
 
     details.alt-acc {
-      margin-top: 9px;
-      padding-top: 8px;
+      margin-top: 8px;
+      padding-top: 7px;
       border-top: 1px solid var(--border-soft);
       font-size: 13px;
       color: var(--body);
@@ -362,7 +374,7 @@
     details.alt-acc summary::after { content: "+"; font-size: 15px; color: var(--muted); }
     details.alt-acc[open] summary::after { content: "−"; }
 
-    /* Pestaña 2: Plan de carrera (media pantalla) */
+    /* Plan de carrera (media pantalla) */
     .plan-graphic-card { padding: 11px 12px; }
     .plan-header {
       display: flex;
@@ -394,7 +406,7 @@
       user-select: none;
     }
 
-    /* Checklist Sábado y SOS con texto claro */
+    /* Checklist Sábado y SOS */
     .sec-head {
       font-size: 12.5px;
       font-weight: 700;
@@ -503,18 +515,23 @@
 </head>
 <body>
 
-  <!-- Barra sticky minimalista: únicamente progreso + SOS -->
+  <!-- Barra sticky contextual según la pestaña activa -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="prog-wrap">
+      <!-- Bloque de progreso (visible solo en Sábado, Plan de carrera y Paradas) -->
+      <div class="prog-wrap" id="topProgWrap">
         <div class="prog-meta">
-          <span>Puntos completados</span>
-          <strong class="tnum" id="topProgText">0 / 10</strong>
+          <span id="topProgLabel">Alistamiento del sábado</span>
+          <strong class="tnum" id="topProgText">0 / 14</strong>
         </div>
         <div class="prog-track">
           <div class="prog-fill" id="topProgFill"></div>
         </div>
       </div>
+
+      <!-- Título limpio sin barra de progreso (visible solo en Guía y SOS) -->
+      <div class="top-plain-title hidden" id="topPlainTitle">Guía operativa</div>
+
       <button class="sos-trigger" id="sosBtn" onclick="toggleSos()">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         <span id="sosBtnLabel">SOS</span>
@@ -522,20 +539,66 @@
     </div>
   </header>
 
-  <!-- PESTAÑA 1: PARADAS -->
-  <main id="view-poly" class="wrap">
-    <div id="polyCards" style="display:flex; flex-direction:column; gap:10px;"></div>
-    <button class="btn btn-ghost" onclick="resetChecks('poly')">Reiniciar todos los puntos</button>
+  <!-- PESTAÑA 1: SÁBADO (SU PROGRESO VA EN EL STICKY HEADER) -->
+  <main id="view-sabado" class="wrap">
+    <div id="sabadoContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+    <button class="btn btn-ghost" onclick="resetChecks('sab')">Reiniciar lista del sábado</button>
   </main>
 
-  <!-- PESTAÑA 2: PLAN DE CARRERA -->
+  <!-- PESTAÑA 2: GUÍA (REDACTADA 100 % PARA POLY) -->
+  <main id="view-plan" class="wrap hidden">
+    <details class="guide-acc" open>
+      <summary>1. Tu operación en la moto</summary>
+      <div class="guide-body">
+        <ul>
+          <li><strong>Punto de inicio (6:00–6:30 a. m.):</strong> Llegan juntos a la <strong>EDS Shell Auto Medellín</strong> (Km 0.5 vía Siberia, abierta 24 h, con baños, tienda y café).</li>
+          <li><strong>Dónde estacionar:</strong> Entra siempre completo a la bahía o parqueadero de cada estación; nunca pares sobre la berma ni en separadores.</li>
+          <li><strong>Peaje Siberia (gratis):</strong> Tanto a la ida como al regreso pasas sin pagar por el carril lateral exclusivo de motos.</li>
+          <li><strong>Un solo retorno en toda la mañana:</strong> De Salida a E4 vas siempre por el costado norte. Después de atenderlo en E4 (Disensa El Cruce, Km 20,5), avanzas 190 m y subes al puente del <strong>Intercambiador El Rosal–Facatativá</strong> para pasar al costado sur rumbo a Bogotá.</li>
+          <li><strong>Coordinación:</strong> Mantén tu ubicación en tiempo real activa en WhatsApp/Maps y confirmen en voz alta la siguiente parada antes de arrancar.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="guide-acc">
+      <summary>2. Provisiones que llevas y manejo del frío</summary>
+      <div class="guide-body">
+        <ul>
+          <li><strong>Un solo bocado ligero por parada:</strong> En cada punto le entregas solo lo indicado en la tarjeta para que no corra con el estómago pesado.</li>
+          <li><strong>Inventario total en tu moto:</strong>
+            <ul>
+              <li><strong>2 botellas de suero oral</strong> (600 ml, frías) + <strong>4 botellas de agua</strong> (500 ml).</li>
+              <li><strong>2 tacos pequeños de galletas</strong> (Saltín / soda o Ducales).</li>
+              <li><strong>4 bocadillos individuales pequeños</strong> (~25 g c/u: usas 2 o 3 y queda 1 de repuesto).</li>
+              <li><strong>2 bolsitas con cubos de papa cocida con sal</strong> (~75 g c/u, refrigeradas).</li>
+              <li><strong>2 bananos firmes</strong> + cuchillo con funda + <strong>1 mandarina</strong> en gajos sin semillas.</li>
+            </ul>
+          </li>
+          <li><strong>Bolsa térmica:</strong> Ábrela solo unos segundos al sacar la papa o el suero frío y ciérrala enseguida. Si hace calor y falta agua, tienes tiendas en Shell, Terpel, Primax y OXXO sobre la ruta.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="guide-acc">
+      <summary>3. Qué vigilar en él y regreso a casa</summary>
+      <div class="guide-body">
+        <ul>
+          <li><strong>Si le da un calambre:</strong> Que salga de la berma a un sitio seguro, no intente correr con el calambre puesto y estire suave 20–40 segundos. Si no le cede, le repite seguido o lo ves cojeando, ahí termina el intento.</li>
+          <li><strong>Al cumplir los 42,3 km (Puente de Guadua):</strong> Que no se quede quieto de golpe; acompáñalo a caminar 3–5 minutos, sécalo y pásale camiseta seca y chaqueta enseguida porque en la Sabana se enfría muy rápido.</li>
+          <li><strong>Regreso seguro:</strong> Si termina muy agotado, mareado o con piernas acalambradas, él no debe manejar la moto ni ir de parrillero inestable; pídele un taxi o carro por aplicación a casa y tú llevas la moto sola.</li>
+        </ul>
+      </div>
+    </details>
+  </main>
+
+  <!-- PESTAÑA 3: PLAN DE CARRERA -->
   <main id="view-mapa" class="wrap hidden">
     <div class="card plan-graphic-card">
       <div class="plan-header">
         <span class="plan-title">Plan de carrera</span>
         <div class="plan-legend">
-          <span><i class="dot" style="background:var(--ida)"></i>Ida · Norte</span>
-          <span><i class="dot" style="background:var(--reg)"></i>Regreso · Sur</span>
+          <span><i class="dot" style="background:var(--ida)"></i>Ida</span>
+          <span><i class="dot" style="background:var(--reg)"></i>Regreso</span>
         </div>
       </div>
       <div class="graphic-box">
@@ -551,61 +614,10 @@
     </a>
   </main>
 
-  <!-- PESTAÑA 3: SÁBADO -->
-  <main id="view-sabado" class="wrap hidden">
-    <div class="card" style="display:flex; justify-content:space-between; align-items:center; padding:12px 14px;">
-      <span style="font-size:14px; font-weight:700;">Alistamiento del sábado 26</span>
-      <span class="tnum" id="sabCount" style="font-size:13px; font-weight:600; color:var(--body);">0 / 0</span>
-    </div>
-    <div id="sabadoContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
-    <button class="btn btn-ghost" onclick="resetChecks('sab')">Reiniciar lista del sábado</button>
-  </main>
-
-  <!-- PESTAÑA 4: GUÍA -->
-  <main id="view-plan" class="wrap hidden">
-    <details class="guide-acc" open>
-      <summary>1. Resumen operativo</summary>
-      <div class="guide-body">
-        <ul>
-          <li><strong>Salida (6:00–6:30 a. m.):</strong> EDS Shell Auto Medellín (Km 0.5 vía Siberia, abierta 24 h, baños, tienda y café).</li>
-          <li><strong>Giro en El Rosal (Km 20,6):</strong> E4 queda 180 m antes del puente peatonal en el costado norte (Explanada Disensa El Cruce, Km 20,5); luego él cruza por el puente peatonal al costado sur y Poly retorna por el intercambiador elevado.</li>
-          <li><strong>Peaje Siberia:</strong> En moto Poly pasa gratis por el carril lateral exclusivo de motocicletas (ida y regreso).</li>
-          <li><strong>Cierre (Km 42,3):</strong> Pasas por Terpel Terminal de Carga / OXXO en el Km 39,2 (E8) y los 42,3 km se cumplen llegando al Puente de Guadua (Calle 80 con Cra. 119, entrada a Bogotá).</li>
-        </ul>
-      </div>
-    </details>
-
-    <details class="guide-acc">
-      <summary>2. Comida ligera y variada (compras e inventario)</summary>
-      <div class="guide-body">
-        <ul>
-          <li><strong>Principio simple:</strong> <strong>Un solo bocado ligero por parada</strong> alternando sabores (dulce, galleta salada, papa, fruta y suero), sin llenarse el estómago.</li>
-          <li><strong>Lista total para toda la mañana (ya incluye reserva):</strong>
-            <ul>
-              <li><strong>Suero oral / hidratante</strong> (ej. Electrolit o Pedialyte de sabor conocido): <strong>2 botellas de 600 ml</strong>.</li>
-              <li><strong>Agua:</strong> <strong>4 botellas de 500 ml</strong> (más tiendas OXXO/Shell/Primax en ruta si hace calor).</li>
-              <li><strong>Galletas sencillas</strong> (Saltín / soda o Ducales): <strong>2 tacos individuales pequeños</strong> (~25–30 g c/u).</li>
-              <li><strong>Bocadillo veleño:</strong> solo <strong>3 unidades pequeñas</strong> para la ruta + 1 de repuesto (~100 g en total).</li>
-              <li><strong>Papa cocida con sal:</strong> solo <strong>2 papas pequeñas/medianas</strong> (~150 g en total, repartidas en 2 bolsitas de ~75 g para E4 y reserva/E7).</li>
-              <li><strong>Fruta:</strong> <strong>2 bananos</strong> firmes (+ 1 mandarina pelada en gajos sin semillas para refrescar al final).</li>
-            </ul>
-          </li>
-          <li><strong>Frío de las 2 bolsitas de papa:</strong> Meterlas a la nevera (≤4 °C) antes de 2 horas de cocidas y llevarlas el domingo en bolsa térmica pequeña con frío (junto al suero fresco).</li>
-          <li><strong>Desayuno domingo (60–75 min antes):</strong> 2–3 tortillas de maíz, 1–2 huevos con mínima grasa, poquito queso, café habitual y agua.</li>
-        </ul>
-      </div>
-    </details>
-
-    <details class="guide-acc">
-      <summary>3. Seguridad vial y regreso a casa</summary>
-      <div class="guide-body">
-        <ul>
-          <li><strong>Visibilidad 6:00 a. m. (4–8 °C y niebla):</strong> Prenda reflectiva + luz blanca frontal + luz roja trasera. Correr por el borde exterior de la berma.</li>
-          <li><strong>Cero cruces a nivel:</strong> Ida (Salida a E4) siempre en costado norte, cruce al costado sur únicamente por el puente peatonal de Tierra Grata y regreso (E5 a Meta) siempre en costado sur.</li>
-          <li><strong>Al terminar:</strong> Caminar 3–5 min, secarse y poner ropa seca enseguida. Si hay mucha fatiga o calambres, pedir taxi/app a casa y Poly lleva la moto sin pasajero.</li>
-        </ul>
-      </div>
-    </details>
+  <!-- PESTAÑA 4: PARADAS -->
+  <main id="view-poly" class="wrap hidden">
+    <div id="polyCards" style="display:flex; flex-direction:column; gap:10px;"></div>
+    <button class="btn btn-ghost" onclick="resetChecks('poly')">Reiniciar todos los puntos</button>
   </main>
 
   <!-- VISTA SOS -->
@@ -639,34 +651,34 @@
     </div>
 
     <div class="card">
-      <div class="sec-head" style="color:#fde68a;">Señales para pedir atención médica urgente</div>
+      <div class="sec-head" style="color:#fde68a;">Pide atención médica urgente si observas en él:</div>
       <ul style="padding-left:18px; margin:4px 0; font-size:14px; color:#ffffff; line-height:1.55;">
         <li>Dolor, opresión o ardor en el pecho, cuello o brazo.</li>
-        <li>Mareo intenso, visión borrosa o sensación de desmayo.</li>
+        <li>Mareo intenso, visión borrosa o desmayo.</li>
         <li>Confusión, respuestas incoherentes o pérdida de equilibrio.</li>
-        <li>Falta de aire intensa e inusual que no cede al parar.</li>
+        <li>Falta de aire intensa e inusual que no mejora al detenerse.</li>
         <li>Escalofríos severos con torpeza motora o vómitos repetidos.</li>
       </ul>
     </div>
   </main>
 
-  <!-- Barra inferior con íconos lineales minimalistas -->
+  <!-- Barra inferior en el nuevo orden: Sábado, Guía, Plan de carrera, Paradas -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="poly" onclick="switchTab('poly')">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-      <span>Paradas</span>
-    </button>
-    <button class="nav-btn" data-tab="mapa" onclick="switchTab('mapa')">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
-      <span>Plan de carrera</span>
-    </button>
-    <button class="nav-btn" data-tab="sabado" onclick="switchTab('sabado')">
+    <button class="nav-btn active" data-tab="sabado" onclick="switchTab('sabado')">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
       <span>Sábado</span>
     </button>
     <button class="nav-btn" data-tab="plan" onclick="switchTab('plan')">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
       <span>Guía</span>
+    </button>
+    <button class="nav-btn" data-tab="mapa" onclick="switchTab('mapa')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>
+      <span>Plan de carrera</span>
+    </button>
+    <button class="nav-btn" data-tab="poly" onclick="switchTab('poly')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      <span>Paradas</span>
     </button>
   </nav>
 
@@ -677,9 +689,9 @@
         name: "EDS Shell Auto Medellín",
         side: "Costado Norte · Km 0.5 vía Siberia",
         lat: 4.733913, lon: -74.130749,
-        pouchTitle: "Salida · 6:00–6:30 a. m.",
-        pouch: "Baños 24 h, café/agua si hace falta y encender luces. Ya desayunaste, sales liviano.",
-        moto: "Llegan juntos desde casa en la moto (~30 min).",
+        pouchTitle: "En la salida · 6:00–6:30 a. m.",
+        pouch: "Baños 24 h y café/agua si necesitan. Verifica que él encienda sus luces blanca y roja antes de salir; ya desayunó y arranca liviano.",
+        moto: "Llegas con él desde casa (~30 min) y esperas a que arranque para avanzar a E1.",
         altSpot: "EDS Petrobras (90 m antes) o EDS Terpel (280 m adelante)."
       },
       {
@@ -687,9 +699,9 @@
         name: "EDS Primax Los Pinos",
         side: "Costado Norte · Pasando Glorieta Siberia",
         lat: 4.759513, lon: -74.156018,
-        pouchTitle: "Parada ligera · Hidratación",
-        pouch: "Sorbos de agua o suero (y medio banano solo si saliste con hambre).",
-        moto: "Recto al occidente 4,0 km (~6 min, sin retorno).",
+        pouchTitle: "Qué entregarle",
+        pouch: "Ofrécele sorbos de agua o suero (y medio banano solo si te dice que salió con hambre).",
+        moto: "Avanzas recto al occidente 4,0 km (~6 min, sin retorno).",
         altSpot: "EDS Distracom Nueva Granada (750 m antes de Glorieta Siberia)."
       },
       {
@@ -697,9 +709,9 @@
         name: "EDS Terpel La Báscula",
         side: "Costado Norte · Pasando Peaje Siberia",
         lat: 4.788801, lon: -74.195195,
-        pouchTitle: "Toque dulce ligero",
-        pouch: "1 bocadillo pequeño (~25 g) + sorbos de agua.",
-        moto: "Recto 5,5 km pasando gratis por carril de motos del Peaje Siberia (~7 min).",
+        pouchTitle: "Qué entregarle",
+        pouch: "Entrégale 1 bocadillo pequeño (~25 g) y botella de agua.",
+        moto: "Avanzas recto 5,5 km pasando gratis por el carril de motos del Peaje Siberia (~7 min).",
         altSpot: "Bahía Restaurante San Chorizo en La Punta (1,4 km adelante)."
       },
       {
@@ -707,19 +719,19 @@
         name: "EDS Petrobras La Madrileña",
         side: "Costado Norte · Puente Piedra",
         lat: 4.817210, lon: -74.225374,
-        pouchTitle: "Toque seco / salado",
-        pouch: "3 o 4 galletas (Saltín / Ducales) + sorbos de suero.",
-        moto: "Recto al occidente 4,6 km (~6 min, sin retorno).",
+        pouchTitle: "Qué entregarle",
+        pouch: "Entrégale 3 o 4 galletas (Saltín / Ducales) y sorbos de suero.",
+        moto: "Avanzas recto al occidente 4,6 km (~6 min, sin retorno).",
         altSpot: "EDS Biomax Km 17 / Hotel Oasis (3,1 km adelante)."
       },
       {
         id: 4, code: "E4", km: 20.5, leg: "ida",
-        name: "Explanada Disensa El Cruce (antes del puente peatonal)",
-        side: "Costado Norte · 180 m antes del giro de El Rosal",
+        name: "Explanada Disensa El Cruce",
+        side: "Costado Norte · 180 m antes del puente peatonal El Rosal",
         lat: 4.849707, lon: -74.271877,
-        pouchTitle: "Mitad de ruta · Salado real",
-        pouch: "3 o 4 cubitos de papa cocida con sal (~75 g) + agua o suero. A 180 m sube el puente peatonal.",
-        moto: "Recto al occidente 6,4 km y entras a la explanada amplia de Disensa antes de la rampa del intercambiador (~8 min).",
+        pouchTitle: "Qué entregarle (antes del giro)",
+        pouch: "Entrégale 3 o 4 cubitos de papa cocida con sal (~75 g) y agua o suero. A 180 m él sube el puente peatonal para girar.",
+        moto: "Avanzas recto 6,4 km y entras a la explanada amplia de Disensa antes de la rampa del intercambiador (~8 min).",
         altSpot: "Fresas con Crema Opa's (150 m antes, Km 20,3) o entrada Vistta (Km 19,3)."
       },
       {
@@ -727,9 +739,9 @@
         name: "Parador El Fundador",
         side: "Costado Sur · Frente a Biomax Km 17",
         lat: 4.833250, lon: -74.249254,
-        pouchTitle: "Fruta suave",
-        pouch: "Medio banano + sorbos de suero.",
-        moto: "Sales de Disensa 190 m adelante, tomas la rampa del Intercambiador El Rosal–Facatativá (único retorno elevado a Bogotá) y bajas 3,3 km (~7 min).",
+        pouchTitle: "Qué entregarle",
+        pouch: "Entrégale medio banano y sorbos de suero.",
+        moto: "Sales de Disensa 190 m adelante, subes al Intercambiador El Rosal–Facatativá (tu único retorno elevado a Bogotá) y bajas 3,3 km (~7 min).",
         altSpot: "EDS Distracom San Jorge al pie sur del puente peatonal o seguir a E6."
       },
       {
@@ -737,9 +749,9 @@
         name: "EDS Primax Puente Piedra",
         side: "Costado Sur · Puente Piedra",
         lat: 4.814742, lon: -74.222831,
-        pouchTitle: "Energía rápida",
-        pouch: "1 bocadillo pequeño (~25 g) + agua.",
-        moto: "Recto hacia Bogotá 3,6 km (~5 min, sin retorno).",
+        pouchTitle: "Qué entregarle",
+        pouch: "Entrégale 1 bocadillo pequeño (~25 g) y agua.",
+        moto: "Avanzas recto hacia Bogotá 3,6 km (~5 min, sin retorno).",
         altSpot: "Bahías de restaurantes contiguos en Puente Piedra."
       },
       {
@@ -747,9 +759,9 @@
         name: "Explanada pasando Peaje Siberia",
         side: "Costado Sur · Después del peaje sentido Bogotá",
         lat: 4.779350, lon: -74.184220,
-        pouchTitle: "Salado ligero para el cierre",
-        pouch: "3–4 galletas Saltín (o 3 cubitos de papa si prefiere) + suero.",
-        moto: "Recto hacia Bogotá 5,9 km; pasas gratis por el carril de motos del Peaje Siberia y esperas en la explanada saliendo del peaje (~8 min).",
+        pouchTitle: "Qué entregarle",
+        pouch: "Entrégale 3–4 galletas Saltín (o la segunda bolsita de papa si la prefiere) y suero.",
+        moto: "Avanzas recto hacia Bogotá 5,9 km; pasas gratis por el carril de motos del Peaje Siberia y lo esperas en la explanada saliendo del peaje (~8 min).",
         altSpot: "Bahía externa de acceso a Celta Trade Park (1,5 km adelante)."
       },
       {
@@ -757,9 +769,9 @@
         name: "EDS Terpel Terminal de Carga / OXXO",
         side: "Costado Sur · Pasando Siberia, antes del Río Bogotá",
         lat: 4.747681, lon: -74.144279,
-        pouchTitle: "Últimos 3 km · Fresco y liviano",
-        pouch: "Sorbos de suero o agua + gajos de mandarina (o medio bocadillo solo si pide energía).",
-        moto: "Recto hacia Bogotá 5,6 km pasando el puente de Siberia y entrando por Vía Ingreso Terpel (~8 min).",
+        pouchTitle: "Qué entregarle (últimos 3 km)",
+        pouch: "Ofrécele sorbos de suero o agua y gajos de mandarina (o medio bocadillo solo si te pide energía).",
+        moto: "Avanzas recto hacia Bogotá 5,6 km pasando el puente de Siberia y entrando por Vía Ingreso Terpel (~8 min).",
         altSpot: "Bahía Zuca Plaza / Hotel GHL (1,1 km antes, Km 38,1)."
       },
       {
@@ -767,66 +779,108 @@
         name: "Puente de Guadua · Entrada Calle 80 Bogotá",
         side: "Costado Sur · Calle 80 con Cra. 119 (fin 42,3 km)",
         lat: 4.727816, lon: -74.126126,
-        pouchTitle: "Meta 42,3 km · Abrigo inmediato",
-        pouch: "Que camine 3–5 min, secarlo, ponerle ropa seca y chaqueta enseguida, agua/suero y algo que le provoque. Si está muy fatigado o acalambrado: taxi/app a casa.",
-        moto: "Recto hacia Bogotá 3,0 km cruzando el Río Bogotá y estacionando en bahía segura pasando Puente de Guadua (~6 min).",
-        altSpot: "Si deciden cerrar antes del Río Bogotá, completar dentro de la explanada del OXXO / Terpel Terminal de Carga."
+        pouchTitle: "Al recibirlo en la meta",
+        pouch: "Acompáñalo a caminar 3–5 min, pásale la toalla y ponle ropa seca con chaqueta enseguida, agua/suero y comida. Si está muy fatigado o acalambrado: pídele taxi/app a casa y tú llevas la moto sola.",
+        moto: "Avanzas recto hacia Bogotá 3,0 km cruzando el Río Bogotá y estacionas en bahía segura pasando Puente de Guadua (~6 min).",
+        altSpot: "Si él decide cerrar antes del Río Bogotá, lo recibes en la explanada del OXXO / Terpel Terminal de Carga."
       }
     ];
 
     const sabadoGroups = [
       {
-        title: "1. Ruta y celulares",
+        title: "1. Tu celular y navegación",
         items: [
-          "Guardar este enlace en la pantalla de inicio del celular de Poly y del corredor.",
-          "Descargar mapa sin conexión en Google Maps (Bogotá occidente hasta El Rosal).",
-          "Revisar pronóstico de madrugada (frío, niebla, lluvia) y tener apps de taxi activas.",
-          "Guardar en contactos: 123, #508, 310 261 3190 y 318 557 7768."
+          "Guardar esta aplicación en la pantalla de inicio de tu celular.",
+          "Descargar en Google Maps el mapa sin conexión (Bogotá occidente hasta El Rosal).",
+          "Revisar el pronóstico de madrugada (frío, niebla, lluvia) para alistar tu abrigo e impermeable.",
+          "Guardar en tus contactos: 123, #508, 310 261 3190 y 318 557 7768, y verificar apps de taxi."
         ]
       },
       {
-        title: "2. Supermercado y comida ligera (sin exceso de peso)",
+        title: "2. Provisiones que llevarás para él y para ti",
         items: [
-          "Ingredientes del desayuno del domingo (huevos, tortillas de maíz, queso, café).",
-          "Comprar 2 botellas de suero oral conocido (ej. Electrolit o Pedialyte de 600 ml) y 4 botellas de agua de 500 ml.",
-          "Comprar 2 tacos pequeños de galletas sencillas (Saltín / soda o Ducales), 2 bananos firmes y 1 mandarina sin semillas.",
-          "Alistar solo 4 bocadillos individuales pequeños (~25 g c/u: 3 para la ruta y 1 de repuesto), fáciles de abrir.",
-          "Cocinar solo 2 papas pequeñas/medianas en cubos con sal (~150 g total), repartir en 2 bolsitas y refrigerar (≤4 °C) antes de 2 horas.",
-          "Alistar desayuno/snack y termo caliente para Poly + bolsas pequeñas para basura y ropa mojada."
+          "Tener frías en nevera 2 botellas de suero oral (600 ml) + alistar 4 botellas de agua (500 ml).",
+          "Empacar 2 tacos pequeños de galletas (Saltín / Ducales), 2 bananos firmes + cuchillo con funda y 1 mandarina en gajos sin semillas.",
+          "Separar 4 bocadillos individuales pequeños (~25 g c/u: 3 para la ruta y 1 de repuesto), fáciles de abrir rápido.",
+          "Dejar en la nevera (≤4 °C, en menos de 2 horas tras cocinarse) las 2 bolsitas de papa cocida en cubos con sal (~75 g c/u).",
+          "Alistar tu propio desayuno/snack, termo con bebida caliente para tus esperas y bolsas para basura y ropa húmeda."
         ]
       },
       {
-        title: "3. Equipo corredor, frío y moto",
+        title: "3. Tu moto, frío y bolsa de meta",
         items: [
-          "Meter sueros a enfriar y congelar 1–2 geles pequeños de frío para llevar frescas las 2 bolsitas de papa y el suero.",
-          "Alistar ropa, medias y tenis ya probados, gorra, vaselina, bloqueador y cédula/EPS/efectivo en bolsa impermeable.",
-          "Cargar al 100 % reloj GPS, ambos celulares, power bank y luces delantera blanca + trasera roja + chaleco reflectivo.",
-          "Tanquear moto al 100 %, revisar llantas/frenos/luces, documentos, llave de repuesto, impermeable/abrigo de Poly y botiquín básico.",
-          "Empacar bolsa impermeable de meta: toalla, camiseta seca, sudadera, medias secas, chaqueta, gorro y tenis cómodos."
+          "Congelar 1–2 geles pequeños de frío y probar cómo acomodas la bolsa térmica en la moto.",
+          "Dejar la moto tanqueada al 100 % y revisar presión de llantas, frenos, luces, documentos y llave de repuesto.",
+          "Alistar tu casco con visor limpio, guantes calientes, ropa térmica por capas e impermeable.",
+          "Cargar al 100 % tu celular, el power bank con cables y revisar el botiquín básico.",
+          "Dejar lista la bolsa impermeable de meta para entregarle al final: toalla, camiseta seca, sudadera, medias secas, chaqueta, gorro y tenis cómodos."
         ]
       }
     ];
 
-    let state = JSON.parse(localStorage.getItem("maraton_27dic_v4") || '{"poly":{},"sab":{},"hideCramp":false}');
+    let state = JSON.parse(localStorage.getItem("maraton_27dic_v5") || '{"poly":{},"sab":{},"hideCramp":false,"lastTab":"sabado"}');
     let expandedPassed = {};
-    let activeTab = "poly";
-    let lastNonSosTab = "poly";
+    let activeTab = state.lastTab || "sabado";
+    if (activeTab === "sos") activeTab = "sabado";
+    let lastNonSosTab = activeTab;
     let mapSelected = 0;
 
     function saveState() {
-      try { localStorage.setItem("maraton_27dic_v4", JSON.stringify(state)); } catch (e) {}
+      try { localStorage.setItem("maraton_27dic_v5", JSON.stringify(state)); } catch (e) {}
     }
 
-    function updateTopProgress() {
-      const done = stops.filter(s => !!state.poly[s.id]).length;
-      document.getElementById("topProgText").textContent = `${done} / ${stops.length}`;
-      document.getElementById("topProgFill").style.width = `${(done / stops.length) * 100}%`;
+    function getSabTotals() {
+      let total = 0, done = 0;
+      sabadoGroups.forEach((g, gi) => {
+        g.items.forEach((_, ii) => {
+          total++;
+          if (state.sab[`${gi}_${ii}`]) done++;
+        });
+      });
+      return { total, done };
+    }
+
+    // Header sticky contextual: progreso de Sábado solo en Sábado, progreso de Paradas solo en Plan/Paradas, sin progreso en Guía ni SOS
+    function updateStickyHeader() {
+      const progWrap = document.getElementById("topProgWrap");
+      const plainTitle = document.getElementById("topPlainTitle");
+      const lbl = document.getElementById("topProgLabel");
+      const txt = document.getElementById("topProgText");
+      const fill = document.getElementById("topProgFill");
+
+      if (activeTab === "sabado") {
+        progWrap.classList.remove("hidden");
+        plainTitle.classList.add("hidden");
+        const { total, done } = getSabTotals();
+        lbl.textContent = "Alistamiento del sábado";
+        txt.textContent = `${done} / ${total}`;
+        fill.style.width = total ? `${(done / total) * 100}%` : "0%";
+      } else if (activeTab === "poly" || activeTab === "mapa") {
+        progWrap.classList.remove("hidden");
+        plainTitle.classList.add("hidden");
+        const done = stops.filter(s => !!state.poly[s.id]).length;
+        lbl.textContent = "Puntos completados";
+        txt.textContent = `${done} / ${stops.length}`;
+        fill.style.width = `${(done / stops.length) * 100}%`;
+      } else if (activeTab === "plan") {
+        progWrap.classList.add("hidden");
+        plainTitle.classList.remove("hidden");
+        plainTitle.textContent = "Guía para Poly";
+      } else if (activeTab === "sos") {
+        progWrap.classList.add("hidden");
+        plainTitle.classList.remove("hidden");
+        plainTitle.textContent = "Emergencias en ruta";
+      }
     }
 
     function switchTab(tab) {
       activeTab = tab;
-      if (tab !== "sos") lastNonSosTab = tab;
-      ["poly", "mapa", "sabado", "plan", "sos"].forEach(t => {
+      if (tab !== "sos") {
+        lastNonSosTab = tab;
+        state.lastTab = tab;
+        saveState();
+      }
+      ["sabado", "plan", "mapa", "poly", "sos"].forEach(t => {
         document.getElementById("view-" + t).classList.toggle("hidden", t !== tab);
       });
       document.querySelectorAll(".nav-btn").forEach(b => {
@@ -836,6 +890,7 @@
       const sosLbl = document.getElementById("sosBtnLabel");
       sosBtn.classList.toggle("active", tab === "sos");
       sosLbl.textContent = tab === "sos" ? "Cerrar" : "SOS";
+      updateStickyHeader();
       window.scrollTo({ top: 0, behavior: "smooth" });
       if (tab === "mapa") renderRacePlan();
     }
@@ -873,28 +928,25 @@
                 </div>
                 <button class="km20-close" onclick="dismissCrampBox()" aria-label="Cerrar aviso">${closeSvg}</button>
               </div>
-              <p class="km20-text">Desde aquí él se acalambra si se queda quieto esperando. Ten el bocado y la botella destapada en la mano antes de que llegue para entregarlos mientras camina.</p>
+              <p class="km20-text">Desde aquí él se acalambra si espera quieto. Ten el bocado y la botella destapada en tu mano antes de que llegue para entregárselos mientras camina.</p>
             </div>
           `;
         }
 
         const passed = !!state.poly[s.id];
         const isOpenAnyway = !!expandedPassed[s.id];
-        const badgeCls = s.leg === "ida" ? "badge-ida" : "badge-reg";
-        const legLabel = s.leg === "ida" ? "Ida · Norte" : "Regreso · Sur";
+        const stageBadgeCls = s.leg === "ida" ? "badge-ida" : "badge-reg";
         const gmaps = `https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lon}`;
 
         if (passed && !isOpenAnyway) {
           html += `
             <div class="card-collapsed" onclick="toggleExpandPassed(${s.id})">
               <div class="collapsed-left">
-                <div class="collapsed-meta tnum">
-                  <span>#${s.id} · ${s.code} · ${s.km} km</span>
-                </div>
+                <span class="badge ${stageBadgeCls} tnum" style="padding:2px 7px; font-size:11.5px;">#${s.id} · ${s.code}</span>
                 <div class="collapsed-title">${s.name}</div>
               </div>
               <div class="collapsed-right">
-                <span class="badge badge-reg" style="gap:4px;">${checkSvg} Ya pasó</span>
+                <span class="badge badge-reg" style="gap:4px; padding:2px 7px; font-size:11.5px;">${checkSvg} Ya pasó</span>
                 <span style="color:var(--muted); display:inline-flex;">${chevronDownSvg}</span>
               </div>
             </div>
@@ -904,20 +956,18 @@
 
         html += `
           <div class="card">
-            <div class="stop-top">
-              <div>
-                <div class="tag-row">
-                  <span class="badge tnum">#${s.id} · ${s.code} · ${s.km} km</span>
-                  <span class="badge ${badgeCls}">${legLabel}</span>
-                </div>
-                <div class="stop-name">${s.name}</div>
-                <div class="stop-side">${s.side}</div>
-              </div>
+            <!-- Fila superior limpia: solo etiqueta coloreada con nro de etapa + botón Confirmar paso -->
+            <div class="stop-bar">
+              <span class="badge ${stageBadgeCls} tnum">#${s.id} · ${s.code} · ${s.km} km</span>
               <button class="pass-btn ${passed ? 'passed' : ''}" onclick="togglePass(${s.id})">
                 ${passed ? checkSvg : circleCheckSvg}
                 <span>${passed ? "Ya pasó" : "Confirmar paso"}</span>
               </button>
             </div>
+
+            <!-- Nombre y referencia ocupando el 100 % del ancho sin espacios vacíos -->
+            <div class="stop-name">${s.name}</div>
+            <div class="stop-side">${s.side}</div>
 
             <div class="bag-box ${s.leg === 'regreso' ? 'reg-box' : ''}">
               <div class="bag-label">${s.pouchTitle}</div>
@@ -945,7 +995,7 @@
       });
 
       container.innerHTML = html;
-      updateTopProgress();
+      updateStickyHeader();
     }
 
     function toggleExpandPassed(id) {
@@ -1008,24 +1058,18 @@
 
       const p = stops[mapSelected];
       const passed = !!state.poly[p.id];
-      const badgeCls = p.leg === "ida" ? "badge-ida" : "badge-reg";
-      const legLabel = p.leg === "ida" ? "Ida · Norte" : "Regreso · Sur";
+      const stageBadgeCls = p.leg === "ida" ? "badge-ida" : "badge-reg";
 
       document.getElementById("mapStopDetail").innerHTML = `
-        <div class="stop-top">
-          <div>
-            <div class="tag-row">
-              <span class="badge tnum">#${p.id} · ${p.code} · ${p.km} km</span>
-              <span class="badge ${badgeCls}">${legLabel}</span>
-            </div>
-            <div class="stop-name">${p.name}</div>
-            <div class="stop-side">${p.side}</div>
-          </div>
+        <div class="stop-bar">
+          <span class="badge ${stageBadgeCls} tnum">#${p.id} · ${p.code} · ${p.km} km</span>
           <button class="pass-btn ${passed ? 'passed' : ''}" onclick="togglePass(${p.id})">
             ${passed ? checkSvg : circleCheckSvg}
             <span>${passed ? "Ya pasó" : "Confirmar paso"}</span>
           </button>
         </div>
+        <div class="stop-name">${p.name}</div>
+        <div class="stop-side">${p.side}</div>
         <div class="bag-box ${p.leg === 'regreso' ? 'reg-box' : ''}" style="margin:9px 0;">
           <div class="bag-label">${p.pouchTitle}</div>
           <div class="bag-val">${p.pouch}</div>
@@ -1048,13 +1092,10 @@
 
     function renderSabado() {
       const container = document.getElementById("sabadoContainer");
-      let total = 0, done = 0;
       container.innerHTML = sabadoGroups.map((g, gi) => {
         const rows = g.items.map((txt, ii) => {
           const key = `${gi}_${ii}`;
-          total++;
           const checked = !!state.sab[key];
-          if (checked) done++;
           return `
             <div class="chk-row ${checked ? 'done' : ''}" onclick="toggleSab('${key}')">
               <span class="chk-box">${checkSvg}</span>
@@ -1064,7 +1105,7 @@
         }).join("");
         return `<div class="card"><div class="sec-head">${g.title}</div>${rows}</div>`;
       }).join("");
-      document.getElementById("sabCount").textContent = `${done} / ${total}`;
+      updateStickyHeader();
     }
 
     function toggleSab(key) {
@@ -1078,8 +1119,9 @@
       if (which === "sab") { state.sab = {}; saveState(); renderSabado(); }
     }
 
-    renderPoly();
     renderSabado();
+    renderPoly();
+    switchTab(activeTab);
   </script>
 </body>
 </html>
