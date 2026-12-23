@@ -38,12 +38,12 @@
   *Ruta moto:* Recto hacia Bogotá 3,9 km (~6 min).  
   *Tener en la mano:* **Bolsa E6** (`25 g bocadillo` + `1/2 banano grande`) + **botella llena de 500 ml**.
 
-- [ ] **7. ENCUENTRO 7 (Km 36,7 — Costado Sur):** **Bahía externa Celta Trade Park** *(o el punto validado el sábado)* — [Abrir Mapa](https://www.google.com/maps/search/?api=1&query=4.769210,-74.177200)  
-  *Ruta moto:* Recto hacia Bogotá 7,1 km pasando peaje por carril de motos (~9 min). *(Si el sábado vieron que no hay bahía segura aquí, dale doble ración en E6 y espéralo directo en E8).*  
+- [ ] **7. ENCUENTRO 7 (Km 35,2 — Costado Sur):** **Explanada pasando el Peaje Siberia (sentido Bogotá)** — [Abrir Mapa](https://www.google.com/maps/search/?api=1&query=4.779350,-74.184220)  
+  *Ruta moto:* Recto hacia Bogotá 5,6 km; pasas gratis por el carril de motos del Peaje Siberia y esperas en la explanada amplia justo saliendo del peaje (~7 min). *(Alternativa 1,5 km adelante: bahía externa Celta Trade Park).*  
   *Tener en la mano:* **Bolsa E7** (`30 g bocadillo` + `100 g papa salada`, o gajos de mandarina/banano si prefiere blando) + agua.
 
 - [ ] **8. ENCUENTRO 8 (Km 40,5 — Costado Sur):** **Bahía Zuca Plaza / Hotel GHL** (pasando puente de Siberia) — [Abrir Mapa](https://www.google.com/maps/search/?api=1&query=4.754900,-74.151600)  
-  *Ruta moto:* Recto hacia Bogotá 3,7 km (~6 min). *(Alternativa: EDS Biomax Open Oil justo al bajar puente Siberia).*  
+  *Ruta moto:* Recto hacia Bogotá 5,3 km (~7 min). *(Alternativa: EDS Biomax Open Oil justo al bajar puente Siberia).*  
   *Tener en la mano:* **Bolsa E8** (`25 g bocadillo` + `1/2 banano`, solo lo que le apetezca) + agua.
 
 - [ ] **9. META (Km 42,3 — Costado Sur):** **EDS Terpel Terminal de Carga / OXXO** — [Abrir Mapa](https://www.google.com/maps/search/?api=1&query=4.747681,-74.144279)  

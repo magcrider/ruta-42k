@@ -82,10 +82,10 @@
   *Moto:* Recto hacia Bogotá 3,5 km (~5 min). *Bolsa E5:* 25 g bocadillo + 80 g papa salada + agua (~36 g CHO). *Confianza:* Media-Alta (mirar apertura).
 - **6. ENCUENTRO 6 (Km 29,6 · Costado Sur):** **EDS Primax Puente Piedra** — [Mapa](https://www.google.com/maps/search/?api=1&query=4.814742,-74.222831) *(Alt: bahías contiguas)*  
   *Moto:* Recto hacia Bogotá 3,9 km (~6 min). *Bolsa E6:* 25 g bocadillo + 1/2 banano grande (60 g) + botella llena (~33 g CHO). *Confianza:* Alta.
-- **7. ENCUENTRO 7 (Km 36,7 · Costado Sur):** **Bahía externa Celta Trade Park** — [Mapa](https://www.google.com/maps/search/?api=1&query=4.769210,-74.177200) *(Alt 1: post-Peaje Siberia Km 35,2; Alt 2: tramo autónomo E6 a E8)*  
-  *Moto:* Recto hacia Bogotá 7,1 km pasando peaje motos (~9 min). *Bolsa E7:* 30 g bocadillo + 100 g papa salada + agua (~43 g CHO). *Confianza:* Media-Baja `[PENDIENTE]`.
+- **7. ENCUENTRO 7 (Km 35,2 · Costado Sur):** **Explanada pasando Peaje Siberia (sentido Bogotá)** — [Mapa](https://www.google.com/maps/search/?api=1&query=4.779350,-74.184220) *(Alt: bahía externa Celta Trade Park 1,5 km adelante)*  
+  *Moto:* Recto hacia Bogotá 5,6 km pasando gratis por carril motos del Peaje Siberia y esperando saliendo del peaje (~7 min). *Bolsa E7:* 30 g bocadillo + 100 g papa salada + agua (~43 g CHO). *Confianza:* Alta.
 - **8. ENCUENTRO 8 (Km 40,5 · Costado Sur):** **Bahía Zuca Plaza / Hotel GHL** (pasando Siberia) — [Mapa](https://www.google.com/maps/search/?api=1&query=4.754900,-74.151600) *(Alt: Biomax Open Oil bajando puente Siberia)*  
-  *Moto:* Recto hacia Bogotá 3,7 km (~6 min). *Bolsa E8:* 25 g bocadillo + 1/2 banano (según ganas) + agua (~31 g CHO). *Confianza:* Alta.
+  *Moto:* Recto hacia Bogotá 5,3 km (~7 min). *Bolsa E8:* 25 g bocadillo + 1/2 banano (según ganas) + agua (~31 g CHO). *Confianza:* Alta.
 - **9. META (Km 42,3 · Costado Sur):** **EDS Terpel Terminal de Carga / OXXO** — [Mapa](https://www.google.com/maps/search/?api=1&query=4.747681,-74.144279)  
   *Moto:* Recto hacia Bogotá 1,3 km (~3 min). *Acción:* Caminar 3–5 min, secarse, ropa seca + abrigo, agua y comida post-meta. *Confianza:* Alta.
 

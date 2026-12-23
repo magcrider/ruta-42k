@@ -1,10 +1,5 @@
 # CHECKLIST DEL SÁBADO 26 DE DICIEMBRE
 
-## 0. Pasada rápida en moto (viernes o sábado temprano)
-- [ ] Echar un vistazo al paso lateral a pie en **Glorieta de Siberia** y **Peaje Siberia**.
-- [ ] Confirmar que la entrada de **Parador El Fundador** (`E5`) esté abierta en la mañana.
-- [ ] Mirar el **Encuentro 7** (costado sur regreso): confirmar si Poly puede esperar tranquila fuera de la calzada en la bahía exterior de **Celta Trade Park** o después del **Peaje Siberia**; si no la ven cómoda, dejar definido que llevas botella + bocadillo en bolsillo de `E6` (Puente Piedra) a `E8` (Zuca Plaza).
-
 ## 1. Ruta y celulares
 - [ ] Pines guardados en favoritos de Google Maps en ambos teléfonos (`Shell Salida`, `E1` a `E8`, `Meta Terpel/OXXO`).
 - [ ] Mapa sin conexión descargado en Google Maps (Bogotá occidente hasta El Rosal).
